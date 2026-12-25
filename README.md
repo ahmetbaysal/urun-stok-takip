@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 22:21` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 22:34` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -16,7 +16,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | `MTP-E735AR-1AV` | Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
 | `MTP-E735AR-7AV` | Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
 | `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
-| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (1 teklif) | **144.399,00 TL** | [troy e-store](https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029) | — | Son 30 Gün En Düşük Fiyat | 🛡️ Deterministik |
+| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (4 teklif) | **144.399,00 TL** | [troy e-store](https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029) | Peşin fiyatına 6 taksit | Son 30 Gün En Düşük Fiyat | 🛡️ Deterministik |
 | `Apple MacBook Air M5 24GB fiyat 90 bin altına gelirse` | Apple MacBook Air M5 24GB Fiyat 90 Bin Altına Gelirse | 🔴 Tükendi | — | — | — | Hedef ≤ 90.000,00 TL | — |
 
 ### 🧾 Hangi Ürün, Ne Zaman, Nerede, Kaç TL'ye Bulundu? (Güncel Kayıtlar)
@@ -40,21 +40,21 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 
 | Site / Mağaza | Kategori | Alan Adı | Tarama Yöntemi | Son Tarama Durumu | Stok Eşleşmesi |
 |---|---|---|---|---|---|
-| **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | Bekliyor | 0 |
-| **ShopCasio (Casio Resmi Online Mağaza)** | Resmi Mağaza | `shopcasio.ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | Bekliyor | 0 |
-| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | 0 |
-| **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | Bekliyor | 0 |
-| **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | Bekliyor | 0 |
-| **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | Bekliyor | 0 |
+| **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **ShopCasio (Casio Resmi Online Mağaza)** | Resmi Mağaza | `shopcasio.ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **8 teklif** |
+| **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
+| **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **2 teklif** |
+| **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 | **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ⚠️ HTTP 503 | 0 |
-| **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | Bekliyor | 0 |
+| **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 | **Pazarama** | E-Ticaret Pazaryeri | `pazarama.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ⚠️ HTTP 403 | 0 |
-| **İdefix** | E-Ticaret Pazaryeri | `idefix.com` | Doğrudan Ürün JSON-LD + Akakçe Beslemesi | Bekliyor | 0 |
-| **Saat & Saat** | Yetkili Saat Mağazası | `saatvesaat.com.tr` | Doğrudan Katalog Araması + JSON-LD | Bekliyor | 0 |
-| **Gündüz Saat** | Yetkili Saat Bayisi | `gunduzsaat.com.tr` | Doğrudan Mağaza Taraması | Bekliyor | 0 |
-| **Marka Saatçilik** | Yetkili Saat Bayisi | `markasaatcilik.com` | Doğrudan Arama + JSON-LD | Bekliyor | 0 |
+| **İdefix** | E-Ticaret Pazaryeri | `idefix.com` | Doğrudan Ürün JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Saat & Saat** | Yetkili Saat Mağazası | `saatvesaat.com.tr` | Doğrudan Katalog Araması + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Gündüz Saat** | Yetkili Saat Bayisi | `gunduzsaat.com.tr` | Doğrudan Mağaza Taraması | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
+| **Marka Saatçilik** | Yetkili Saat Bayisi | `markasaatcilik.com` | Doğrudan Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Beymen** | Lüks & Resmi Perakende | `beymen.com` | Doğrudan Arama Kontrolü | ✅ Aktif (Doğrudan Tarandı) | 0 |
-| **Troy (Apple Premium Partner)** | Apple Yetkili Satıcı | `troyestore.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Troy (Apple Premium Partner)** | Apple Yetkili Satıcı | `troyestore.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | **4 teklif** |
 | **Gürgençler (Apple Premium Partner)** | Apple Yetkili Satıcı | `gurgencler.com.tr` | Doğrudan Katalog Araması + JSON-LD | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 <!-- LIVE_DASHBOARD_END -->
 
