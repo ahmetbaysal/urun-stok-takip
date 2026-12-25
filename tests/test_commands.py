@@ -99,6 +99,20 @@ class TelegramCommandsTests(unittest.TestCase):
         self.assertTrue(eff_add.config_changed)
         self.assertEqual(eff_add.added_or_updated_product_id, "casio-ae-1200whd")
 
+    def test_macbook_natural_30day_lowest_command_never_picks_24gb_as_sku(self) -> None:
+        eff = apply_command_effect(
+            "/ekle Apple MacBook Pro m6 24gb Ram 1TB Ssd son 30 gün en düşük fiyat",
+            self.config_data,
+            self.state_products,
+        )
+        self.assertTrue(eff.config_changed)
+        added = self.config_data["products"][-1]
+        self.assertEqual(added["brand"], "Apple")
+        # ASLA '24gb' olmamalı!
+        self.assertEqual(added["model_code"], "Apple MacBook Pro M6 24GB 1TB")
+        self.assertEqual(added["name"], "Apple MacBook Pro M6 24GB RAM 1TB SSD")
+        self.assertEqual(added["rules"]["lowest_ndays"], 30)
+
 
 if __name__ == "__main__":
     unittest.main()

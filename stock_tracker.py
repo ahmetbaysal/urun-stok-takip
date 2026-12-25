@@ -404,16 +404,21 @@ def handle_incoming_updates_once(
                         if p_st.get("in_stock"):
                             best_p = format_price_tl(p_st.get("last_seen_best_price_tl"))
                             best_s = html.escape(str(p_st.get("last_seen_best_store") or ""))
+                            nday_note = ""
+                            if p_obj.rules.lowest_ndays and p_st.get("historical_nday_low_tl"):
+                                low_p = format_price_tl(p_st.get("historical_nday_low_tl"))
+                                low_d = html.escape(str(p_st.get("historical_nday_low_date") or ""))
+                                nday_note = f"\n📉 Son {p_obj.rules.lowest_ndays} günün en düşük fiyatı: <b>{low_p}</b> ({low_d})"
                             info_msg = (
-                                f"ℹ️ <b>İlk kontrol sonucu ({html.escape(p_obj.model_code)}):</b>\n"
-                                f"Ürün stokta mevcut (En uygun: <b>{best_p}</b> @ {best_s}) ancak belirttiğiniz kural "
-                                f"(<i>{html.escape(p_obj.rules.summary_label())}</i>) henüz sağlanmıyor. "
-                                f"Koşul sağlandığı anda bildirim alacaksınız."
+                                f"ℹ️ <b>İlk kontrol sonucu ({html.escape(p_obj.name)}):</b>\n"
+                                f"🟢 Şu an en uygun: <b>{best_p}</b> @ {best_s}{nday_note}\n"
+                                f"🎯 Kural (<i>{html.escape(p_obj.rules.summary_label())}</i>) henüz sağlanmadığı için "
+                                f"beklemede; koşul sağlandığı anda bildirim alacaksınız."
                             )
                         else:
                             info_msg = (
-                                f"ℹ️ <b>İlk kontrol sonucu ({html.escape(p_obj.model_code)}):</b>\n"
-                                f"Şu an hiçbir mağazada stokta bulunamadı. Her 30 dakikada bir otomatik taranacak "
+                                f"ℹ️ <b>İlk kontrol sonucu ({html.escape(p_obj.name)}):</b>\n"
+                                f"🔴 Şu an hiçbir mağazada stokta bulunamadı. Her 30 dakikada bir otomatik taranacak "
                                 f"ve stoğa girdiği anda bildirim gönderilecek."
                             )
                         send_telegram_message(info_msg, bot_token=token, chat_id=owner_chat_id)

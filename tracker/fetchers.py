@@ -10,6 +10,7 @@ Güvenlik ve Etik İlkeler:
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta
 import html as html_lib
 import json
 import re
@@ -40,6 +41,36 @@ OFFICIAL_PLATFORM_KEYWORDS = (
     "saatvesaat",
     "gündüz saat",
     "konyalı saat",
+    "troy e-store",
+    "troyestore",
+    "pozitif teknoloji",
+    "gürgençler",
+    "mediamarkt",
+    "teknosa",
+    "vatan",
+    "apple",
+)
+
+NON_WATCH_CATEGORY_KEYWORDS = (
+    "macbook",
+    "iphone",
+    "ipad",
+    "airpods",
+    "imac",
+    "laptop",
+    "notebook",
+    "bilgisayar",
+    "ekran kartı",
+    "rtx",
+    "playstation",
+    "ps5",
+    "xbox",
+    "kulaklık",
+    "monitör",
+    "televizyon",
+    "telefon",
+    "galaxy",
+    "dyson",
 )
 
 
@@ -341,7 +372,7 @@ def scan_ersa_or_shopcasio(
 
 
 def _map_platform_key_from_seller(seller_name: str, offer_url: str) -> Tuple[str, Optional[str]]:
-    """Akakçe satıcı bilgisinden ('n11/novasaat', 'Hepsiburada/Burak Saat' vb.) platform adını çıkarır."""
+    """Akakçe satıcı bilgisinden ('n11/novasaat', 'troy e-store' vb.) platform adını çıkarır."""
     low = f"{seller_name} {offer_url}".lower()
     mapping = [
         ("trendyol", "Trendyol", "trendyol"),
@@ -355,6 +386,15 @@ def _map_platform_key_from_seller(seller_name: str, offer_url: str) -> Tuple[str
         ("shopcasio", "ShopCasio", "shopcasio"),
         ("saatvesaat", "Saat & Saat", "saatvesaat"),
         ("beymen", "Beymen", "beymen"),
+        ("troyestore", "Troy (Apple Yetkili)", None),
+        ("troy e-store", "Troy (Apple Yetkili)", None),
+        ("pozitif teknoloji", "Pozitif Teknoloji", None),
+        ("pt.com.tr", "Pozitif Teknoloji", None),
+        ("gürgençler", "Gürgençler", None),
+        ("gurgencler", "Gürgençler", None),
+        ("mediamarkt", "MediaMarkt", None),
+        ("teknosa", "Teknosa", None),
+        ("vatanbilgisayar", "Vatan Bilgisayar", None),
         ("ciceksepeti", "Çiçeksepeti", None),
         ("çiçeksepeti", "Çiçeksepeti", None),
         ("pttavm", "PttAVM", None),
@@ -364,6 +404,43 @@ def _map_platform_key_from_seller(seller_name: str, offer_url: str) -> Tuple[str
             return label, reg_key
     base = seller_name.split("/")[0].strip() if seller_name else "Akakçe Mağazası"
     return base or "Akakçe Mağazası", None
+
+
+def parse_akakce_historical_low(
+    html_text: str,
+    ndays: int = 30,
+) -> Tuple[Optional[float], str, int]:
+    """Akakçe ürün sayfasındaki `graph_table` günlük fiyat tablosundan son N günün en düşük fiyatını çıkarır."""
+    gt = re.search(r'<table[^>]*class=["\']graph_table["\'][^>]*>(.*?)</table>', html_text, re.I | re.S)
+    if not gt:
+        return None, "", 0
+
+    rows = re.findall(
+        r"<tr>\s*<td>(\d{2}\.\d{2}\.\d{4})</td>\s*<td><span[^>]*>(.*?)</span></td>",
+        gt.group(1),
+        re.IGNORECASE | re.DOTALL,
+    )
+    parsed_points: List[Tuple[datetime, float]] = []
+    for d_str, p_html in rows:
+        try:
+            dt = datetime.strptime(d_str, "%d.%m.%Y")
+        except ValueError:
+            continue
+        clean_p = parse_turkish_float(re.sub(r"<[^>]+>", "", p_html))
+        if clean_p is not None and clean_p > 0:
+            parsed_points.append((dt, clean_p))
+
+    if not parsed_points:
+        return None, "", 0
+
+    latest_dt = max(pt[0] for pt in parsed_points)
+    cutoff_dt = latest_dt - timedelta(days=max(1, ndays))
+    window_points = [pt for pt in parsed_points if pt[0] >= cutoff_dt]
+    if not window_points:
+        window_points = parsed_points
+
+    best_dt, best_low = min(window_points, key=lambda pt: pt[1])
+    return best_low, best_dt.strftime("%Y-%m-%d"), len(window_points)
 
 
 def scan_akakce(product: ProductConfig, registry: Dict[str, SiteScanStatus]) -> List[Offer]:
@@ -403,6 +480,11 @@ def scan_akakce(product: ProductConfig, registry: Dict[str, SiteScanStatus]) -> 
         ak_status.checked_count += 1
         if pst != 200 or not p_html:
             continue
+
+        # Akakçe günlük fiyat geçmişi tablosundan son N günün en düşük fiyatını çıkar
+        hist_low_tl, hist_low_date, hist_days_count = parse_akakce_historical_low(
+            p_html, ndays=product.rules.lowest_ndays or 30
+        )
 
         # #PL listesindeki satır bazlı taksit ve stok adedi bilgilerini çıkar
         pl_rows: List[Tuple[Optional[int], str, str]] = []
@@ -484,6 +566,9 @@ def scan_akakce(product: ProductConfig, registry: Dict[str, SiteScanStatus]) -> 
                         is_official=is_off,
                         source_channel="Akakçe Pazaryeri Beslemesi",
                         title_on_site=ld_name,
+                        historical_low_tl=hist_low_tl,
+                        historical_low_date=hist_low_date,
+                        historical_days_count=hist_days_count,
                     )
                 )
     return offers
@@ -823,43 +908,25 @@ def deduplicate_offers(offers: List[Offer]) -> List[Offer]:
     )
 
 
+def is_watch_category_product(product: ProductConfig) -> bool:
+    """Ürünün saat kategorisinde olup olmadığını belirler (MacBook/iPhone vb. için saat butiklerini atlar)."""
+    hay = f"{product.brand} {product.name} {product.model_code}".lower()
+    if any(kw in hay for kw in NON_WATCH_CATEGORY_KEYWORDS):
+        return False
+    return True
+
+
 def scan_product_across_sites(
     product: ProductConfig,
     registry: Dict[str, SiteScanStatus],
     probe_waf_sites: bool = True,
 ) -> List[Offer]:
-    """Bir ürünü tüm resmi mağazalar, karşılaştırma siteleri ve pazaryerlerinde paralel tarar."""
+    """Bir ürünü uygun resmi mağazalar, karşılaştırma siteleri ve pazaryerlerinde paralel tarar."""
     q = urllib.parse.quote(product.model_code)
     tasks = [
-        lambda: scan_ersa_or_shopcasio(product, "https://www.ersasaat.com.tr", "ersasaat", "Ersa Saat", registry),
-        lambda: scan_ersa_or_shopcasio(product, "https://shopcasio.ersasaat.com.tr", "shopcasio", "ShopCasio", registry),
         lambda: scan_akakce(product, registry),
         lambda: scan_amazon_tr(product, registry),
         lambda: scan_pazarama(product, registry),
-        lambda: scan_generic_jsonld_site(
-            product,
-            "saatvesaat",
-            "Saat & Saat",
-            f"https://www.saatvesaat.com.tr/catalogsearch/result/?q={q}",
-            registry,
-            is_official_store=True,
-        ),
-        lambda: scan_generic_jsonld_site(
-            product,
-            "gunduzsaat",
-            "Gündüz Saat",
-            f"https://www.gunduzsaat.com.tr/",
-            registry,
-            is_official_store=True,
-        ),
-        lambda: scan_generic_jsonld_site(
-            product,
-            "markasaatcilik",
-            "Marka Saatçilik",
-            f"https://www.markasaatcilik.com/Arama?q={q}",
-            registry,
-            is_official_store=True,
-        ),
         lambda: scan_generic_jsonld_site(
             product,
             "beymen",
@@ -869,6 +936,38 @@ def scan_product_across_sites(
             is_official_store=True,
         ),
     ]
+
+    if is_watch_category_product(product):
+        tasks.extend(
+            [
+                lambda: scan_ersa_or_shopcasio(product, "https://www.ersasaat.com.tr", "ersasaat", "Ersa Saat", registry),
+                lambda: scan_ersa_or_shopcasio(product, "https://shopcasio.ersasaat.com.tr", "shopcasio", "ShopCasio", registry),
+                lambda: scan_generic_jsonld_site(
+                    product,
+                    "saatvesaat",
+                    "Saat & Saat",
+                    f"https://www.saatvesaat.com.tr/catalogsearch/result/?q={q}",
+                    registry,
+                    is_official_store=True,
+                ),
+                lambda: scan_generic_jsonld_site(
+                    product,
+                    "gunduzsaat",
+                    "Gündüz Saat",
+                    f"https://www.gunduzsaat.com.tr/",
+                    registry,
+                    is_official_store=True,
+                ),
+                lambda: scan_generic_jsonld_site(
+                    product,
+                    "markasaatcilik",
+                    "Marka Saatçilik",
+                    f"https://www.markasaatcilik.com/Arama?q={q}",
+                    registry,
+                    is_official_store=True,
+                ),
+            ]
+        )
 
     # İdefix doğrudan URL tanımlıysa veya ilk ürün taramasında Pazaryeri/Cimri doğrudan erişim testi
     if product.direct_urls.get("idefix") or probe_waf_sites:

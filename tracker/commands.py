@@ -1,13 +1,8 @@
-"""Çift yönlü, anlık (Long-Polling) Telegram Bot komut işleyicisi (/ekle, /sil, /kural, /liste, /tara, /yardim).
-
-Güvenlik:
-- Yalnızca repo sahibinin `TELEGRAM_CHAT_ID` sohbetinden gelen komutları işler.
-- Telegram Long-Polling (`timeout=25`) sayesinde kullanıcı komutu yazdığı saniyede (<1 sn) yanıt üretir.
-"""
+"""Çift yönlü, anlık (Long-Polling) Telegram Bot komut işleyicisi (/ekle, /sil, /kural, /liste, /tara, /yardim)."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import html
 import json
 import os
@@ -47,6 +42,21 @@ CASIO_MODEL_PREFIXES = (
     "W-218",
 )
 
+# Tek başına model kodu (SKU) olarak ASLA seçilmemesi gereken donanım/birim/çip kelimeleri
+NON_SKU_SPEC_RE = re.compile(
+    r"^(?:"
+    r"\d+(?:[.,]\d+)?(?:gb|tb|mb|kb|mah|wh|hz|ghz|mhz|inc|inç|mm|cm|kg|gr|w|v|mp|g)"
+    r"|m[1-9](?:pro|max|ultra)?"
+    r"|i[3579]"
+    r"|rtx\d{4}|gtx\d{4}|rx\d{4}"
+    r"|ddr[45]|wifi[567]|bt\d+"
+    r"|4k|8k|oled|amoled|ips|fhd|qhd"
+    r")$",
+    re.IGNORECASE,
+)
+
+SEARCH_FILLER_WORDS = {"ram", "ssd", "hdd", "bellek", "depolama"}
+
 DOMAIN_TO_SITE_KEY = {
     "ersasaat.com.tr": "ersasaat",
     "shopcasio.ersasaat.com.tr": "shopcasio",
@@ -65,9 +75,9 @@ DOMAIN_TO_SITE_KEY = {
 }
 
 BOT_COMMANDS_MENU = [
-    {"command": "ekle", "description": "Yeni ürün takip et (örn: /ekle Casio A168WA | fiyat:2200 | taksit:3)"},
+    {"command": "ekle", "description": "Yeni ürün ekle (örn: /ekle Apple MacBook Pro M6 24GB 1TB | dip:30)"},
     {"command": "sil", "description": "Ürünü takipten çıkar (örn: /sil MTP-E735D-1AV veya /sil 4)"},
-    {"command": "kural", "description": "Fiyat/taksit/indirim kuralı güncelle (örn: /kural MTP-E735AR-1AV | fiyat:5500)"},
+    {"command": "kural", "description": "Kural güncelle (örn: /kural 1 | fiyat:5500 | taksit:6)"},
     {"command": "liste", "description": "Takip edilen ürünleri ve son stok durumlarını göster"},
     {"command": "tara", "description": "30 dk beklemeden tüm siteleri hemen şimdi tara"},
     {"command": "yardim", "description": "Komut kullanım örneklerini göster"},
@@ -76,8 +86,6 @@ BOT_COMMANDS_MENU = [
 
 @dataclass
 class CommandEffect:
-    """İşlenen bir komutun yan etkileri (anlık tarama tetikleme, config değişimi vb.)."""
-
     reply_html: Optional[str] = None
     config_changed: bool = False
     trigger_full_scan: bool = False
@@ -86,12 +94,12 @@ class CommandEffect:
 
 
 def slugify_id(text: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return slug or "urun"
+    table = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+    slug = re.sub(r"[^a-z0-9]+", "-", text.translate(table).lower()).strip("-")
+    return slug[:64].strip("-") or "urun"
 
 
 def register_bot_commands_menu(bot_token: Optional[str] = None) -> bool:
-    """Telegram sohbet ekranındaki '/' komut menüsünü otomatik tanımlar."""
     token = (bot_token or os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
     if not token:
         return False
@@ -116,9 +124,6 @@ def fetch_pending_updates(
     offset: Optional[int],
     long_poll_timeout: int = 0,
 ) -> List[Dict[str, Any]]:
-    """Telegram getUpdates çağrısı. `long_poll_timeout > 0` verildiğinde yeni mesaj gelene kadar bekler
-    ve mesaj geldiği milisaniyede (<1 sn) yanıt döndürür.
-    """
     params = {
         "timeout": str(max(0, int(long_poll_timeout))),
         "allowed_updates": json.dumps(["message"]),
@@ -132,7 +137,6 @@ def fetch_pending_updates(
             return data.get("result") or []
     except urllib.error.HTTPError as exc:
         if exc.code == 409:
-            # Devir (relay) sırasında önceki iş kapanırken 1-2 sn çakışma olursa sakin bekle
             time.sleep(3)
         return []
     except Exception:
@@ -140,7 +144,6 @@ def fetch_pending_updates(
 
 
 def acknowledge_updates(token: str, next_offset: int) -> None:
-    """İşlenen mesajları Telegram kuyruğundan temizler."""
     url = f"https://api.telegram.org/bot{token}/getUpdates?offset={next_offset}&timeout=0"
     try:
         with urllib.request.urlopen(url, timeout=10) as resp:
@@ -150,7 +153,7 @@ def acknowledge_updates(token: str, next_offset: int) -> None:
 
 
 def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, str], bool]:
-    """Komut metnindeki URL'leri ve fiyat/taksit/indirim parametrelerini ayrıştırır."""
+    """Komut metnindeki URL'leri ve fiyat/taksit/indirim/'son 30 gün en düşük fiyat' kurallarını ayrıştırır."""
     direct_urls: Dict[str, str] = {}
 
     def _capture_url(match: re.Match[str]) -> str:
@@ -169,6 +172,38 @@ def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, 
     rules_patch: Dict[str, Any] = {}
     reset_rules = False
 
+    # Doğal dil: "son 30 gün en düşük fiyat", "son 6 ayın en ucuz fiyatı", "en düşük fiyat", "dip fiyat"
+    def _extract_ndays_phrases(s: str) -> str:
+        m_days = re.search(
+            r"\bson\s*(\d{1,3})\s*g[üu]n(?:[üu]n|deki|lük)?\s*(?:en\s*)?(?:d[üu][şs][üu]k|ucuz|dip)(?:\s*fiyat[ıia]?)?",
+            s,
+            re.IGNORECASE,
+        )
+        if m_days:
+            rules_patch["lowest_ndays"] = max(1, int(m_days.group(1)))
+            s = s[: m_days.start()] + " " + s[m_days.end() :]
+
+        m_months = re.search(
+            r"\bson\s*(\d{1,2})\s*ay(?:[ıi]n|daki|l[ıi]k)?\s*(?:en\s*)?(?:d[üu][şs][üu]k|ucuz|dip)(?:\s*fiyat[ıia]?)?",
+            s,
+            re.IGNORECASE,
+        )
+        if m_months:
+            rules_patch["lowest_ndays"] = max(1, int(m_months.group(1)) * 30)
+            s = s[: m_months.start()] + " " + s[m_months.end() :]
+
+        m_generic_low = re.search(
+            r"\b(?:en\s*(?:d[üu][şs][üu]k|ucuz)\s*fiyat(?:[ıia]|\s*olunca)?|dip\s*fiyat(?:a|ta)?)\b",
+            s,
+            re.IGNORECASE,
+        )
+        if m_generic_low:
+            rules_patch.setdefault("lowest_ndays", 30)
+            s = s[: m_generic_low.start()] + " " + s[m_generic_low.end() :]
+        return s
+
+    text = _extract_ndays_phrases(text)
+
     segments = [seg.strip() for seg in text.split("|")]
     product_parts: List[str] = []
 
@@ -184,13 +219,13 @@ def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, 
         matched_any_kv = False
 
         for kv in re.finditer(
-            r"\b(fiyat|hedef|max|taksit|indirim|oran|ref|referans|resmi|minfiyat)\s*[:=]\s*([^\s|]+)",
+            r"\b(fiyat|hedef|max|taksit|indirim|oran|ref|referans|resmi|minfiyat|dip|endusuk|son)\s*[:=]\s*([^\s|]+)",
             seg,
             re.IGNORECASE,
         ):
             matched_any_kv = True
             k = kv.group(1).lower()
-            v = kv.group(2).strip().lower().replace("%", "").replace("tl", "")
+            v = kv.group(2).strip().lower().replace("%", "").replace("tl", "").replace("gun", "").replace("gün", "")
             v_num_str = v.replace(".", "").replace(",", ".") if "," in v else v
             try:
                 if k in ("fiyat", "hedef", "max"):
@@ -203,6 +238,8 @@ def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, 
                     rules_patch["reference_price_tl"] = float(v_num_str)
                 elif k == "minfiyat":
                     rules_patch["anti_fake_min_price_tl"] = float(v_num_str)
+                elif k in ("dip", "endusuk", "son"):
+                    rules_patch["lowest_ndays"] = max(1, int(float(v_num_str)))
                 elif k == "resmi":
                     rules_patch["official_sellers_only"] = v in ("1", "true", "evet", "e", "yes", "aktif")
             except ValueError:
@@ -240,38 +277,99 @@ def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, 
     return clean_product_str, rules_patch, direct_urls, reset_rules
 
 
+def _is_true_manufacturer_sku(token: str) -> bool:
+    """Bir kelimenin '24GB' veya 'M6' gibi genel donanım özelliği değil,
+    gerçekten 'MTP-E735AR-1AV', 'WH-1000XM5', 'MHWU4TU/A', 'A168WA' gibi tekil üretici model kodu olduğunu doğrular.
+    """
+    clean = token.strip()
+    if len(clean) < 5:
+        return False
+    if NON_SKU_SPEC_RE.match(clean):
+        return False
+    if not (re.search(r"[A-Za-z]", clean) and re.search(r"\d", clean)):
+        return False
+    # Tire veya eğik çizgi içeren alfanümerik parça kodları (örn. MTP-1302D-2A2V, WH-1000XM5, MHWU4TU/A)
+    if "-" in clean or "/" in clean:
+        return True
+    # En az 6 karakterli, harfle başlayan üretici SKU'ları (örn. A168WA, GA2100)
+    if len(clean) >= 6 and clean[0].isalpha():
+        return True
+    return False
+
+
 def infer_brand_model_and_name(product_str: str) -> Tuple[str, str, str, List[str]]:
-    tokens = product_str.strip().split()
+    """Ürün metninden marka, arama/eşleşme anahtarı (`model_code`), görünen ad ve alias çıkarır."""
+    # '24 gb' -> '24GB', '1 tb' -> '1TB' normalizasyonu
+    normalized_str = re.sub(
+        r"\b(\d+(?:[.,]\d+)?)\s+(gb|tb|mb|mah|hz)\b",
+        lambda m: f"{m.group(1)}{m.group(2).upper()}",
+        product_str.strip(),
+        flags=re.IGNORECASE,
+    )
+    tokens = normalized_str.split()
     if not tokens:
         return "", "", "", []
 
-    code_candidates = [
-        t for t in tokens if re.search(r"[A-Za-z]", t) and re.search(r"\d", t) and len(t) >= 4
-    ]
-
     upper_first = tokens[0].upper()
-    if len(tokens) == 1 and any(upper_first.startswith(pref) for pref in CASIO_MODEL_PREFIXES):
-        brand = "Casio"
-        model_code = upper_first
-        name = f"Casio {model_code}"
-    elif len(tokens) >= 2:
-        brand = tokens[0].capitalize() if tokens[0].islower() else tokens[0]
-        if code_candidates:
-            best_code = max(code_candidates, key=lambda c: ("-" in c, len(c)))
-            model_code = best_code.upper() if "-" in best_code or best_code.isupper() else best_code
+
+    # Tek kelimelik Casio kodu (örn. '/ekle MTP-1302D-2A2V')
+    if len(tokens) == 1:
+        if any(upper_first.startswith(pref) for pref in CASIO_MODEL_PREFIXES):
+            brand = "Casio"
+            model_code = upper_first
+            name = f"Casio {model_code}"
         else:
-            model_code = " ".join(tokens[1:])
-        name = product_str.strip()
-        if not name.lower().startswith(brand.lower()):
-            name = f"{brand} {name}"
+            brand = ""
+            model_code = tokens[0]
+            name = tokens[0]
     else:
-        brand = ""
-        model_code = tokens[0]
-        name = tokens[0]
+        # Bilinen ürün ailesiyle başlıyorsa markayı otomatik tamamla (örn. 'MacBook Pro...' -> Brand='Apple')
+        first_low = tokens[0].lower()
+        if first_low in ("macbook", "iphone", "ipad", "airpods", "imac"):
+            brand = "Apple"
+        else:
+            brand = tokens[0].capitalize() if tokens[0].islower() else tokens[0]
+
+        sku_tokens = [t for t in tokens if _is_true_manufacturer_sku(t)]
+
+        # Eğer sorgu kısa (örn. 'Casio MTP-1302D-2A2V' veya 'Sony WH-1000XM5') ve net bir üretici SKU'su varsa SKU modunu kullan
+        non_brand_tokens = [t for t in tokens if t.lower() != brand.lower()]
+        if len(sku_tokens) == 1 and len(non_brand_tokens) <= 2:
+            best_sku = sku_tokens[0]
+            model_code = best_sku.upper() if ("-" in best_sku or "/" in best_sku or best_sku.isupper()) else best_sku
+        else:
+            # Çok kelimeli tanımlayıcı ürün (örn. 'Apple MacBook Pro M6 24GB RAM 1TB SSD'):
+            # Tüm ayırt edici kelimeleri koru, yalnızca gereksiz 'Ram'/'Ssd' dolgu kelimelerini arama anahtarından çıkar
+            search_tokens: List[str] = []
+            if tokens[0].lower() != brand.lower():
+                search_tokens.append(brand)
+            for tok in tokens:
+                if tok.lower() in SEARCH_FILLER_WORDS:
+                    continue
+                if NON_SKU_SPEC_RE.match(tok):
+                    search_tokens.append(tok.upper())
+                else:
+                    search_tokens.append(tok)
+            model_code = " ".join(search_tokens).strip()
+
+        # Görünen adı temiz biçimlendir
+        pretty_tokens: List[str] = []
+        for tok in tokens:
+            if tok.lower() in ("ram", "ssd", "hdd") or NON_SKU_SPEC_RE.match(tok):
+                pretty_tokens.append(tok.upper())
+            elif tok.islower():
+                pretty_tokens.append(tok.capitalize())
+            else:
+                pretty_tokens.append(tok)
+        name = " ".join(pretty_tokens)
+        if brand and not name.lower().startswith(brand.lower()):
+            name = f"{brand} {name}"
 
     aliases: List[str] = []
     up_code = model_code.upper()
-    if (brand.lower() == "casio" or any(up_code.startswith(p) for p in CASIO_MODEL_PREFIXES)) and "-" in up_code:
+    if " " not in model_code and (
+        brand.lower() == "casio" or any(up_code.startswith(p) for p in CASIO_MODEL_PREFIXES)
+    ) and "-" in up_code:
         if not up_code.endswith("DF"):
             aliases.append(f"{up_code}DF")
         compact = re.sub(r"[^A-Z0-9]", "", up_code)
@@ -320,12 +418,14 @@ def build_help_message() -> str:
         "🤖 <b>Stok &amp; Fiyat Takip Botu (7/24 Anlık Mod)</b>\n\n"
         "➕ <b>Yeni Ürün Ekle (Sadece Stok):</b>\n"
         "<code>/ekle Casio MTP-1302D-2A2V</code>\n\n"
-        "🎯 <b>Fiyat / Taksit / İndirim Kurallı Ekle:</b>\n"
+        "📉 <b>Son 30 Gün En Düşük Fiyat Kuralıyla Ekle:</b>\n"
+        "<code>/ekle Apple MacBook Pro M6 24GB 1TB son 30 gün en düşük fiyat</code>\n\n"
+        "🎯 <b>Hedef Fiyat / Taksit / İndirim Kurallı Ekle:</b>\n"
         "<code>/ekle Casio A168WA | fiyat:2200 | taksit:3</code>\n"
         "<code>/ekle Sony WH-1000XM5 | fiyat:13500 | taksit:6 | indirim:15</code>\n\n"
         "⚙️ <b>Mevcut Ürünün Kuralını Güncelle:</b>\n"
-        "<code>/kural MTP-E735AR-1AV | fiyat:5500 | taksit:6</code>\n"
-        "<code>/kural MTP-E735AR-1AV | sifirla</code>\n\n"
+        "<code>/kural 1 | fiyat:5500 | taksit:6</code>\n"
+        "<code>/kural 1 | dip:30</code>  veya  <code>/kural 1 | sifirla</code>\n\n"
         "🗑️ <b>Takibi Bırak / Sil:</b>\n"
         "<code>/sil MTP-E735D-1AV</code>  <i>(veya sıra no: <code>/sil 4</code>)</i>\n\n"
         "📋 <b>Takip Listesini Gör:</b>  <code>/liste</code>\n"
@@ -344,14 +444,17 @@ def build_list_message(raw_products: List[Dict[str, Any]], state_products: Dict[
         if st.get("in_stock"):
             price_s = format_price_tl(st.get("last_seen_best_price_tl"))
             store_s = st.get("last_seen_best_store") or ""
-            status_txt = f"🟢 Stokta ({price_s} - {store_s})"
+            low_s = ""
+            if prod.rules.lowest_ndays and st.get("historical_nday_low_tl"):
+                low_s = f" | {prod.rules.lowest_ndays}g Dip: {format_price_tl(st.get('historical_nday_low_tl'))}"
+            status_txt = f"🟢 Stokta ({price_s} - {store_s}{low_s})"
         else:
             status_txt = "🔴 Tükendi"
         lines.append(
-            f"<b>{idx}.</b> <code>{html.escape(prod.model_code)}</code> — {html.escape(prod.name)}\n"
+            f"<b>{idx}.</b> {html.escape(prod.name)}\n"
             f"   └ {html.escape(status_txt)} | 🎯 {html.escape(prod.rules.summary_label())}"
         )
-    lines.append("\n🗑️ Silmek için: <code>/sil MODEL</code> veya <code>/sil NUMARA</code>")
+    lines.append("\n🗑️ Silmek için: <code>/sil NUMARA</code> veya <code>/sil MODEL</code>")
     return "\n".join(lines)
 
 
@@ -360,12 +463,10 @@ def apply_command_effect(
     config_data: Dict[str, Any],
     state_products: Dict[str, Any],
 ) -> CommandEffect:
-    """Kullanıcı mesajını çözümler ve anlık yanıt + yan etkileri (`CommandEffect`) döndürür."""
     stripped = text.strip()
     if not stripped:
         return CommandEffect()
 
-    # '/' olmadan yazılan doğal komutları da ('liste', 'yardım', 'tara', 'ekle ...', 'sil ...') tanı!
     parts = stripped.split(maxsplit=1)
     first_word = parts[0].split("@")[0].lower()
     if not first_word.startswith("/"):
@@ -392,7 +493,7 @@ def apply_command_effect(
                     "💡 Komutları şu şekilde gönderebilirsiniz:\n"
                     "• <code>/liste</code> — Takip edilen ürünler\n"
                     "• <code>/ekle Marka Model</code> — Yeni ürün ekle\n"
-                    "• <code>/sil MODEL</code> — Ürünü takipten çıkar\n"
+                    "• <code>/sil NUMARA</code> — Ürünü takipten çıkar\n"
                     "• <code>/tara</code> — Hemen şimdi tara\n"
                     "• <code>/yardim</code> — Detaylı örnekler"
                 )
@@ -411,7 +512,7 @@ def apply_command_effect(
 
     if cmd_raw in ("/tara", "/scan", "/kontrol"):
         return CommandEffect(
-            reply_html="🔎 <b>Anlık tarama başlatıldı!</b> 14 site kontrol ediliyor, birkaç saniye içinde sonuçlar güncellenecek...",
+            reply_html="🔎 <b>Anlık tarama başlatıldı!</b> Siteler kontrol ediliyor, birkaç saniye içinde sonuçlar güncellenecek...",
             trigger_full_scan=True,
         )
 
@@ -421,7 +522,7 @@ def apply_command_effect(
                 reply_html=(
                     "⚠️ Lütfen eklenecek ürünü yazın.\n"
                     "Örnek: <code>/ekle Casio MTP-1302D-2A2V</code>\n"
-                    "Kurallı: <code>/ekle Casio A168WA | fiyat:2200 | taksit:3</code>"
+                    "Dip Fiyat: <code>/ekle Apple MacBook Pro M6 24GB 1TB son 30 gün en düşük fiyat</code>"
                 )
             )
         clean_prod, rules_patch, direct_urls, _ = parse_rule_modifiers(arg_text)
@@ -439,6 +540,7 @@ def apply_command_effect(
             "min_discount_pct": None,
             "reference_price_tl": None,
             "min_installments": None,
+            "lowest_ndays": None,
             "official_sellers_only": False,
             "anti_fake_min_price_tl": None,
         }
@@ -450,19 +552,23 @@ def apply_command_effect(
             entry.setdefault("rules", {}).update(rules_patch)
             if direct_urls:
                 entry.setdefault("direct_urls", {}).update(direct_urls)
+            pid = str(entry.get("id") or "")
+            if pid in state_products:
+                state_products[pid]["was_qualifying"] = False
             rule_label = ProductRules.from_dict(entry["rules"]).summary_label()
             return CommandEffect(
                 reply_html=(
                     f"♻️ <b>Zaten listedeydi, kuralları güncellendi:</b>\n"
-                    f"📦 {html.escape(entry.get('name', model_code))} (<code>{html.escape(entry.get('model_code', ''))}</code>)\n"
+                    f"📦 {html.escape(entry.get('name', model_code))}\n"
+                    f"🔎 Arama Anahtarı: <code>{html.escape(entry.get('model_code', ''))}</code>\n"
                     f"🎯 Kural: {html.escape(rule_label)}\n"
-                    f"🔎 Şimdi anlık taraması yapılıyor..."
+                    f"⏳ Şimdi anlık taraması yapılıyor..."
                 ),
                 config_changed=True,
-                added_or_updated_product_id=str(entry.get("id")),
+                added_or_updated_product_id=pid,
             )
 
-        prod_id = slugify_id(f"{brand}-{model_code}" if brand else model_code)
+        prod_id = slugify_id(model_code if brand.lower() in model_code.lower() else f"{brand}-{model_code}")
         existing_ids = {str(p.get("id")) for p in raw_products}
         if prod_id in existing_ids:
             prod_id = f"{prod_id}-aktif"
@@ -483,9 +589,10 @@ def apply_command_effect(
         return CommandEffect(
             reply_html=(
                 f"✅ <b>Takip listesine eklendi:</b>\n"
-                f"📦 {html.escape(display_name)} (<code>{html.escape(model_code)}</code>)\n"
+                f"📦 {html.escape(display_name)}\n"
+                f"🔎 Arama Anahtarı: <code>{html.escape(model_code)}</code>\n"
                 f"🎯 Kural: {html.escape(rule_label)}\n"
-                f"🔎 İlk taraması hemen şimdi yapılıyor..."
+                f"⏳ İlk taraması hemen şimdi yapılıyor..."
             ),
             config_changed=True,
             added_or_updated_product_id=prod_id,
@@ -495,8 +602,8 @@ def apply_command_effect(
         if not arg_text:
             return CommandEffect(
                 reply_html=(
-                    "⚠️ Lütfen takipten çıkarılacak ürünün model kodunu veya liste numarasını yazın.\n"
-                    "Örnek: <code>/sil MTP-E735D-1AV</code> veya <code>/sil 4</code>"
+                    "⚠️ Lütfen takipten çıkarılacak ürünün liste numarasını veya model kodunu yazın.\n"
+                    "Örnek: <code>/sil 4</code> veya <code>/sil MTP-E735D-1AV</code>"
                 )
             )
         idx = find_product_index(raw_products, arg_text)
@@ -523,8 +630,9 @@ def apply_command_effect(
         if not arg_text:
             return CommandEffect(
                 reply_html=(
-                    "⚠️ Kullanım: <code>/kural MODEL | fiyat:5500 | taksit:6</code>\n"
-                    "Sadece stok moduna döndürmek için: <code>/kural MODEL | sifirla</code>"
+                    "⚠️ Kullanım: <code>/kural NUMARA | fiyat:5500 | taksit:6</code>\n"
+                    "Son 30 gün dip fiyat için: <code>/kural NUMARA | dip:30</code>\n"
+                    "Sadece stok moduna döndürmek için: <code>/kural NUMARA | sifirla</code>"
                 )
             )
         clean_prod, rules_patch, direct_urls, reset_rules = parse_rule_modifiers(arg_text)
@@ -533,7 +641,7 @@ def apply_command_effect(
             return CommandEffect(
                 reply_html=(
                     f"❌ <code>{html.escape(clean_prod or arg_text)}</code> ile eşleşen ürün bulunamadı.\n"
-                    f"Önce <code>/ekle</code> ile ekleyebilir veya <code>/liste</code> ile kontrol edebilirsiniz."
+                    f"<code>/liste</code> yazarak sıra numarasıyla (örn: <code>/kural 1 | fiyat:5000</code>) deneyebilirsiniz."
                 )
             )
         entry = raw_products[idx]
@@ -542,11 +650,11 @@ def apply_command_effect(
             rules_dict["max_price_tl"] = None
             rules_dict["min_discount_pct"] = None
             rules_dict["min_installments"] = None
+            rules_dict["lowest_ndays"] = None
             rules_dict["official_sellers_only"] = False
         rules_dict.update(rules_patch)
         if direct_urls:
             entry.setdefault("direct_urls", {}).update(direct_urls)
-        # Kural değiştiğinde yeni kural eşleşirse tekrar bildirebilmesi için was_qualifying bayrağını sıfırla
         pid = str(entry.get("id") or "")
         if pid in state_products:
             state_products[pid]["was_qualifying"] = False
@@ -554,9 +662,9 @@ def apply_command_effect(
         return CommandEffect(
             reply_html=(
                 f"⚙️ <b>Kural güncellendi:</b>\n"
-                f"📦 {html.escape(str(entry.get('name')))} (<code>{html.escape(str(entry.get('model_code')))}</code>)\n"
+                f"📦 {html.escape(str(entry.get('name')))}\n"
                 f"🎯 Yeni Kural: {html.escape(rule_label)}\n"
-                f"🔎 Yeni kurala göre kontrol ediliyor..."
+                f"⏳ Yeni kurala göre kontrol ediliyor..."
             ),
             config_changed=True,
             added_or_updated_product_id=pid,
@@ -572,6 +680,5 @@ def apply_single_command(
     config_data: Dict[str, Any],
     state_products: Dict[str, Any],
 ) -> Tuple[Optional[str], bool]:
-    """Geriye dönük uyumlu yardımcı (birim testleri ve tek seferlik çağrılar için)."""
     eff = apply_command_effect(text, config_data, state_products)
     return eff.reply_html, eff.config_changed

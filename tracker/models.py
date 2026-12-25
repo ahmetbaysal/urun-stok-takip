@@ -8,27 +8,24 @@ from typing import Any, Dict, List, Optional
 
 @dataclass
 class ProductRules:
-    """Bir ürün için tanımlanabilen akıllı bildirim kuralları.
-
-    Varsayılan mod (Casio modelleri için): Sadece stok kontrolü (`notify_on_stock=True`).
-    Opsiyonel kurallar (`max_price_tl`, `min_discount_pct`, `min_installments`) aktif edildiğinde
-    stokta olan teklifler bu koşullara göre filtrelenir.
-    """
+    """Bir ürün için tanımlanabilen akıllı bildirim kuralları."""
 
     notify_on_stock: bool = True
     # Opsiyonel: Hedef üst fiyat (Örn: 5000.0 -> Sadece <= 5000 TL olduğunda bildir)
     max_price_tl: Optional[float] = None
     # Opsiyonel: Minimum indirim yüzdesi (Örn: 20.0 -> Referans veya önceki fiyata göre >= %20 indirim)
     min_discount_pct: Optional[float] = None
-    # Opsiyonel: Referans liste/piyasa fiyatı (İndirim yüzdesi hesabında baz alınır; boşsa geçmiş medyan kullanılır)
+    # Opsiyonel: Referans liste/piyasa fiyatı
     reference_price_tl: Optional[float] = None
     # Opsiyonel: Minimum taksit sayısı (Örn: 6 -> En az 6 taksit yapılabilen teklif olduğunda bildir)
     min_installments: Optional[int] = None
-    # Opsiyonel: Sadece resmi distribütör / güvenilir pazaryeri satıcıları
+    # Opsiyonel: Son N günün en düşük fiyatına eşit veya altına düştüğünde bildir (Örn: 30 -> Son 30 gün en düşük fiyat)
+    lowest_ndays: Optional[int] = None
+    # Opsiyonel: Sadece resmi distribütör / yetkili satıcılar
     official_sellers_only: bool = False
-    # Sahte/replika ürün koruması: Piyasa/referans fiyatının çok altındaki şüpheli ilanları eler
+    # Sahte/replika ürün koruması
     anti_fake_min_price_tl: Optional[float] = None
-    # Zaten stokta bildirilmiş bir üründe fiyat ek olarak bu yüzde kadar daha düşerse tekrar bildir (opsiyonel)
+    # Zaten stokta bildirilmiş bir üründe fiyat ek olarak bu yüzde kadar daha düşerse tekrar bildir
     re_alert_price_drop_pct: float = 8.0
 
     @classmethod
@@ -40,6 +37,7 @@ class ProductRules:
             min_discount_pct=float(data["min_discount_pct"]) if data.get("min_discount_pct") is not None else None,
             reference_price_tl=float(data["reference_price_tl"]) if data.get("reference_price_tl") is not None else None,
             min_installments=int(data["min_installments"]) if data.get("min_installments") is not None else None,
+            lowest_ndays=int(data["lowest_ndays"]) if data.get("lowest_ndays") is not None else None,
             official_sellers_only=bool(data.get("official_sellers_only", False)),
             anti_fake_min_price_tl=float(data["anti_fake_min_price_tl"]) if data.get("anti_fake_min_price_tl") is not None else None,
             re_alert_price_drop_pct=float(data.get("re_alert_price_drop_pct", 8.0)),
@@ -47,8 +45,8 @@ class ProductRules:
 
     def summary_label(self) -> str:
         parts: List[str] = []
-        if self.notify_on_stock:
-            parts.append("Stok Takibi")
+        if self.lowest_ndays is not None:
+            parts.append(f"Son {self.lowest_ndays} Gün En Düşük Fiyat")
         if self.max_price_tl is not None:
             parts.append(f"Hedef ≤ {format_price_tl(self.max_price_tl)}")
         if self.min_discount_pct is not None:
@@ -57,6 +55,8 @@ class ProductRules:
             parts.append(f"En Az {self.min_installments} Taksit")
         if self.official_sellers_only:
             parts.append("Sadece Resmi Satıcı")
+        if not parts and self.notify_on_stock:
+            parts.append("Stok Takibi")
         return " + ".join(parts) if parts else "Pasif"
 
 
@@ -100,9 +100,9 @@ class Offer:
     product_id: str
     product_name: str
     model_code: str
-    platform: str          # Örn: "Ersa Saat", "ShopCasio", "N11", "Hepsiburada", "Trendyol", "İdefix", "Amazon.com.tr", "Pazarama"
-    seller: str            # Örn: "Ersa Saat (Resmi Distribütör)", "n11/novasaat", "Hepsiburada/Burak Saat"
-    url: str               # Doğrudan satın alma sayfası linki
+    platform: str
+    seller: str
+    url: str
     in_stock: bool
     price_tl: Optional[float] = None
     list_price_tl: Optional[float] = None
@@ -110,8 +110,11 @@ class Offer:
     installment_note: str = ""
     stock_note: str = ""
     is_official: bool = False
-    source_channel: str = ""  # Örn: "Doğrudan Resmi Mağaza", "Akakçe Pazaryeri Beslemesi", "Doğrudan Pazaryeri"
+    source_channel: str = ""
     title_on_site: str = ""
+    historical_low_tl: Optional[float] = None
+    historical_low_date: str = ""
+    historical_days_count: int = 0
 
     def effective_discount_pct(self, reference_price: Optional[float] = None) -> Optional[float]:
         if self.price_tl is None or self.price_tl <= 0:

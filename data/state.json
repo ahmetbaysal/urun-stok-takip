@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-25 21:57",
+  "last_run_at": "2026-12-25 22:03",
   "products": {
     "casio-mtp-e735ar-1av": {
       "product_id": "casio-mtp-e735ar-1av",
@@ -9,16 +9,19 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-25 21:53",
+      "last_checked_at": "2026-12-25 22:03",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
       "last_seen_best_url": null,
+      "historical_nday_low_tl": null,
+      "historical_nday_low_date": "2026-12-25",
       "lowest_price_tl": null,
       "highest_price_tl": null,
       "last_notified_at": null,
       "last_notified_price_tl": null,
-      "last_notified_store": null
+      "last_notified_store": null,
+      "price_samples": []
     },
     "casio-mtp-e735ar-7av": {
       "product_id": "casio-mtp-e735ar-7av",
@@ -28,16 +31,19 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-25 21:53",
+      "last_checked_at": "2026-12-25 22:03",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
       "last_seen_best_url": null,
+      "historical_nday_low_tl": null,
+      "historical_nday_low_date": "2026-12-25",
       "lowest_price_tl": null,
       "highest_price_tl": null,
       "last_notified_at": null,
       "last_notified_price_tl": null,
-      "last_notified_store": null
+      "last_notified_store": null,
+      "price_samples": []
     },
     "casio-mtp-e735ar-2a1v": {
       "product_id": "casio-mtp-e735ar-2a1v",
@@ -47,37 +53,49 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-25 21:53",
+      "last_checked_at": "2026-12-25 22:03",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
       "last_seen_best_url": null,
+      "historical_nday_low_tl": null,
+      "historical_nday_low_date": "2026-12-25",
       "lowest_price_tl": null,
       "highest_price_tl": null,
       "last_notified_at": null,
       "last_notified_price_tl": null,
-      "last_notified_store": null
+      "last_notified_store": null,
+      "price_samples": []
     },
-    "apple-24gb": {
-      "product_id": "apple-24gb",
-      "model_code": "24gb",
-      "name": "Apple MacBook Pro m6 24gb Ram 1TB Ssd son 30 gün en düşük fiyat",
+    "apple-macbook-pro-m6-24gb-1tb": {
+      "product_id": "apple-macbook-pro-m6-24gb-1tb",
+      "model_code": "Apple MacBook Pro M6 24GB 1TB",
+      "name": "Apple MacBook Pro M6 24GB RAM 1TB SSD",
       "in_stock": true,
-      "was_qualifying": true,
+      "was_qualifying": false,
       "official_in_stock": false,
-      "offer_count": 6,
-      "last_checked_at": "2026-12-25 21:57",
-      "last_seen_in_stock_at": "2026-12-25 21:57",
-      "last_seen_best_price_tl": 61787.03,
-      "last_seen_best_store": "Hepsiburada Premium/Duddi",
-      "last_seen_best_url": "https://www.hepsiburada.com/lenovo-ideapad-slim-3-16irh10-intel-core-i7-13620h-24gb-512gb-ssd-w11-pro-16-fhd-83k2001vtr-duddi-p-HBCV0000DJX980?magaza=Duddi&bskt=1",
-      "lowest_price_tl": 61787.03,
-      "highest_price_tl": 61787.03,
-      "last_notified_at": "2026-12-25 21:57",
-      "last_notified_price_tl": 61787.03,
-      "last_notified_store": "Hepsiburada Premium/Duddi"
+      "offer_count": 4,
+      "last_checked_at": "2026-12-25 22:03",
+      "last_seen_in_stock_at": "2026-12-25 22:03",
+      "last_seen_best_price_tl": 144399.0,
+      "last_seen_best_store": "troy e-store",
+      "last_seen_best_url": "https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029",
+      "historical_nday_low_tl": 121999.0,
+      "historical_nday_low_date": "2026-11-29",
+      "lowest_price_tl": 121999.0,
+      "highest_price_tl": 144399.0,
+      "last_notified_at": null,
+      "last_notified_price_tl": null,
+      "last_notified_store": null,
+      "price_samples": [
+        {
+          "date": "2026-12-25",
+          "epoch": 1798225446,
+          "price": 144399.0
+        }
+      ]
     }
   },
   "last_telegram_update_id": 564986218,
-  "last_scan_epoch": 1798224832
+  "last_scan_epoch": 1798225446
 }

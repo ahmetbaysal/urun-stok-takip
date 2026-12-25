@@ -1,5 +1,5 @@
 {
-  "_comment": "Akıllı Ürün Stok, Fiyat ve Taksit Takip Konfigürasyonu. Fiyat (max_price_tl), yüzde indirim (min_discount_pct) ve taksit (min_installments) alanları OPSİYONEL'dir; null bırakıldığında sadece stok kontrolü yapılır.",
+  "_comment": "Akıllı Ürün Stok, Fiyat ve Taksit Takip Konfigürasyonu. Fiyat (max_price_tl), yüzde indirim (min_discount_pct), taksit (min_installments) ve son N gün dip fiyat (lowest_ndays) alanları OPSİYONEL'dir.",
   "products": [
     {
       "id": "casio-mtp-e735ar-1av",
@@ -22,6 +22,7 @@
         "min_discount_pct": null,
         "reference_price_tl": null,
         "min_installments": null,
+        "lowest_ndays": null,
         "official_sellers_only": false,
         "anti_fake_min_price_tl": 1500.0
       }
@@ -47,6 +48,7 @@
         "min_discount_pct": null,
         "reference_price_tl": null,
         "min_installments": null,
+        "lowest_ndays": null,
         "official_sellers_only": false,
         "anti_fake_min_price_tl": 1500.0
       }
@@ -72,8 +74,29 @@
         "min_discount_pct": null,
         "reference_price_tl": null,
         "min_installments": null,
+        "lowest_ndays": null,
         "official_sellers_only": false,
         "anti_fake_min_price_tl": 1500.0
+      }
+    },
+    {
+      "id": "apple-macbook-pro-m6-24gb-1tb",
+      "brand": "Apple",
+      "model_code": "Apple MacBook Pro M6 24GB 1TB",
+      "name": "Apple MacBook Pro M6 24GB RAM 1TB SSD",
+      "enabled": true,
+      "aliases": [],
+      "direct_urls": {},
+      "notes": "Telegram üzerinden eklendi (Son 30 gün en düşük fiyat takibi).",
+      "rules": {
+        "notify_on_stock": true,
+        "max_price_tl": null,
+        "min_discount_pct": null,
+        "reference_price_tl": null,
+        "min_installments": null,
+        "lowest_ndays": 30,
+        "official_sellers_only": false,
+        "anti_fake_min_price_tl": 40000.0
       }
     },
     {
@@ -84,34 +107,16 @@
       "enabled": false,
       "aliases": [],
       "direct_urls": {},
-      "notes": "OPSİYONEL ŞABLON (enabled: true yaparak kullanabilirsiniz): '5.500 TL veya altına düşsün VE en az 6 taksit yapılabilsin' veya '%20 indirim olsun' örneği.",
+      "notes": "OPSİYONEL ŞABLON (enabled: true yaparak kullanabilirsiniz).",
       "rules": {
         "notify_on_stock": true,
         "max_price_tl": 5500.0,
         "min_discount_pct": 20.0,
         "reference_price_tl": 7000.0,
         "min_installments": 6,
+        "lowest_ndays": null,
         "official_sellers_only": false,
         "anti_fake_min_price_tl": 2000.0
-      }
-    },
-    {
-      "id": "apple-24gb",
-      "brand": "Apple",
-      "model_code": "24gb",
-      "name": "Apple MacBook Pro m6 24gb Ram 1TB Ssd son 30 gün en düşük fiyat",
-      "enabled": true,
-      "aliases": [],
-      "direct_urls": {},
-      "notes": "Telegram üzerinden anlık eklendi.",
-      "rules": {
-        "notify_on_stock": true,
-        "max_price_tl": null,
-        "min_discount_pct": null,
-        "reference_price_tl": null,
-        "min_installments": null,
-        "official_sellers_only": false,
-        "anti_fake_min_price_tl": null
       }
     }
   ]
