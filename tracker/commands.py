@@ -13,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from .ai_verifier import plan_product_research_with_ai
 from .models import ProductConfig, ProductRules, format_price_tl
 
 CASIO_MODEL_PREFIXES = (
@@ -72,10 +73,13 @@ DOMAIN_TO_SITE_KEY = {
     "gunduzsaat.com.tr": "gunduzsaat",
     "markasaatcilik.com": "markasaatcilik",
     "beymen.com": "beymen",
+    "troyestore.com": "troy",
+    "gurgencler.com.tr": "gurgencler",
 }
 
 BOT_COMMANDS_MENU = [
     {"command": "ekle", "description": "Yeni ürün ekle (örn: /ekle Apple MacBook Pro M6 24GB 1TB | dip:30)"},
+    {"command": "arastir", "description": "Derin araştırma + çift AI model doğrulaması (örn: /arastir MacBook Pro M6)"},
     {"command": "sil", "description": "Ürünü takipten çıkar (örn: /sil MTP-E735D-1AV veya /sil 4)"},
     {"command": "kural", "description": "Kural güncelle (örn: /kural 1 | fiyat:5500 | taksit:6)"},
     {"command": "liste", "description": "Takip edilen ürünleri ve son stok durumlarını göster"},
@@ -91,6 +95,7 @@ class CommandEffect:
     trigger_full_scan: bool = False
     added_or_updated_product_id: Optional[str] = None
     removed_product_id: Optional[str] = None
+    research_query: Optional[str] = None
 
 
 def slugify_id(text: str) -> str:
@@ -428,6 +433,8 @@ def build_help_message() -> str:
         "<code>/kural 1 | dip:30</code>  veya  <code>/kural 1 | sifirla</code>\n\n"
         "🗑️ <b>Takibi Bırak / Sil:</b>\n"
         "<code>/sil MTP-E735D-1AV</code>  <i>(veya sıra no: <code>/sil 4</code>)</i>\n\n"
+        "🧠 <b>Çift AI Modelli Derin Araştırma (Takibe Eklemeden):</b>\n"
+        "<code>/arastir Apple MacBook Pro M6 24GB 1TB</code>\n\n"
         "📋 <b>Takip Listesini Gör:</b>  <code>/liste</code>\n"
         "🔎 <b>Tüm Siteleri Hemen Tara:</b>  <code>/tara</code>"
     )
@@ -480,6 +487,8 @@ def apply_command_effect(
             "kontrol": "/tara",
             "ekle": "/ekle",
             "takip": "/ekle",
+            "arastir": "/arastir",
+            "araştır": "/arastir",
             "sil": "/sil",
             "cikar": "/sil",
             "çıkar": "/sil",
@@ -512,8 +521,23 @@ def apply_command_effect(
 
     if cmd_raw in ("/tara", "/scan", "/kontrol"):
         return CommandEffect(
-            reply_html="🔎 <b>Anlık tarama başlatıldı!</b> Siteler kontrol ediliyor, birkaç saniye içinde sonuçlar güncellenecek...",
+            reply_html="🔎 <b>Anlık tarama başlatıldı!</b> 16 site kontrol ediliyor ve sonuçlar ikinci AI modelinde doğrulanıyor...",
             trigger_full_scan=True,
+        )
+
+    if cmd_raw in ("/arastir", "/araştır", "/research"):
+        if not arg_text:
+            return CommandEffect(
+                reply_html="⚠️ Araştırılacak ürünü yazın.\nÖrnek: <code>/arastir Apple MacBook Pro M6 24GB 1TB</code>"
+            )
+        return CommandEffect(
+            reply_html=(
+                f"🧠 <b>Derin Araştırma Başlatıldı:</b> <i>{html.escape(arg_text)}</i>\n"
+                f"1️⃣ Planlayıcı Model (<code>GPT-4o-mini</code>) sorgu varyantlarını çıkarıyor...\n"
+                f"2️⃣ 16 mağaza &amp; fiyat geçmişi taranıyor...\n"
+                f"3️⃣ Hakem Model (<code>Llama-3.3-70B</code>) sonuçların doğruluğunu denetliyor..."
+            ),
+            research_query=arg_text,
         )
 
     if cmd_raw in ("/ekle", "/add", "/takip"):
@@ -532,6 +556,29 @@ def apply_command_effect(
             )
 
         brand, model_code, display_name, aliases = infer_brand_model_and_name(clean_prod)
+
+        # Model A (GPT-4o-mini) aktifse doğal dil sorgusunu derin araştırma planıyla zenginleştir
+        search_queries: List[str] = [model_code]
+        exclude_terms: List[str] = []
+        planner_badge = ""
+        ai_plan = plan_product_research_with_ai(arg_text)
+        if ai_plan and ai_plan.primary_query and not NON_SKU_SPEC_RE.match(ai_plan.primary_query.strip()):
+            if ai_plan.brand and not brand:
+                brand = ai_plan.brand
+            if ai_plan.canonical_name and len(ai_plan.canonical_name) >= len(model_code):
+                display_name = ai_plan.canonical_name
+            # Deterministik model_code zaten geçerliyse koru, AI'ın alternatif sorgularını çoklu aramaya ekle
+            for q_cand in [model_code, ai_plan.primary_query, *ai_plan.alternative_queries]:
+                qc = q_cand.strip()
+                if qc and not NON_SKU_SPEC_RE.match(qc) and qc not in search_queries:
+                    search_queries.append(qc)
+            exclude_terms = ai_plan.exclude_terms
+            for rk, rv in ai_plan.rules_patch.items():
+                if rv is not None and rules_patch.get(rk) is None:
+                    rules_patch[rk] = rv
+            if ai_plan.planner_model:
+                planner_badge = f"\n🧠 Planlayıcı AI: <code>{html.escape(ai_plan.planner_model)}</code> + Hakem AI doğrulaması aktif"
+
         existing_idx = find_product_index(raw_products, model_code)
 
         base_rules: Dict[str, Any] = {
@@ -580,6 +627,8 @@ def apply_command_effect(
             "name": display_name,
             "enabled": True,
             "aliases": aliases,
+            "search_queries": search_queries,
+            "exclude_terms": exclude_terms,
             "direct_urls": direct_urls,
             "notes": "Telegram üzerinden anlık eklendi.",
             "rules": base_rules,
@@ -591,8 +640,8 @@ def apply_command_effect(
                 f"✅ <b>Takip listesine eklendi:</b>\n"
                 f"📦 {html.escape(display_name)}\n"
                 f"🔎 Arama Anahtarı: <code>{html.escape(model_code)}</code>\n"
-                f"🎯 Kural: {html.escape(rule_label)}\n"
-                f"⏳ İlk taraması hemen şimdi yapılıyor..."
+                f"🎯 Kural: {html.escape(rule_label)}{planner_badge}\n"
+                f"⏳ İlk taraması ve çapraz model doğrulaması yapılıyor..."
             ),
             config_changed=True,
             added_or_updated_product_id=prod_id,

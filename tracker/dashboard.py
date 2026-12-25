@@ -104,11 +104,11 @@ def render_live_dashboard_markdown(
 ) -> str:
     """README.md içerisine gömülecek canlı Markdown tablolarını üretir."""
     lines: List[str] = [
-        f"> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `{timestamp_tr}` | ⏱️ **Sıklık:** Her 30 dakikada bir (`GitHub Actions`)",
+        f"> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `{timestamp_tr}` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)",
         "",
         "### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu",
         "",
-        "| Model Kodu | Ürün Adı | Durum | En Uygun Fiyat | Mağaza / Satıcı | Taksit | Aktif Kural | Son Stok Görülme |",
+        "| Model Kodu / Sorgu | Ürün Adı | Durum | En Uygun Fiyat | Mağaza / Satıcı | Taksit | Aktif Kural | AI Doğrulama |",
         "|---|---|---|---|---|---|---|---|",
     ]
 
@@ -117,20 +117,22 @@ def render_live_dashboard_markdown(
         p_state = state_products.get(prod.id, {})
         if p_offers:
             best = p_offers[0]
-            status_badge = f"🟢 **STOKTA** ({len(p_offers)} mağaza)"
+            status_badge = f"🟢 **STOKTA** ({len(p_offers)} teklif)"
             price_txt = f"**{format_price_tl(best.price_tl)}**"
             store_link = f"[{best.seller}]({best.url})"
             inst_txt = best.installment_note or "—"
-            last_seen = timestamp_tr
+            ai_badge = f"✅ `{best.verified_by_model}`" if best.verified_by_model else (
+                f"✅ `{p_state.get('verified_by_model')}`" if p_state.get("verified_by_model") else "🛡️ Deterministik"
+            )
         else:
             status_badge = "🔴 Tükendi"
             price_txt = "—"
             store_link = "—"
             inst_txt = "—"
-            last_seen = p_state.get("last_seen_in_stock_at") or "Henüz görülmedi"
+            ai_badge = "—"
 
         lines.append(
-            f"| `{prod.model_code}` | {prod.name} | {status_badge} | {price_txt} | {store_link} | {inst_txt} | {prod.rules.summary_label()} | {last_seen} |"
+            f"| `{prod.model_code}` | {prod.name} | {status_badge} | {price_txt} | {store_link} | {inst_txt} | {prod.rules.summary_label()} | {ai_badge} |"
         )
 
     # 2. Bulunan Stok & Fiyat Geçmişi Tablosu

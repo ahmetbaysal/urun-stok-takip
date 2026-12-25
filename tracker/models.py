@@ -71,6 +71,7 @@ class ProductConfig:
     enabled: bool = True
     aliases: List[str] = field(default_factory=list)
     search_queries: List[str] = field(default_factory=list)
+    exclude_terms: List[str] = field(default_factory=list)
     direct_urls: Dict[str, str] = field(default_factory=dict)
     notes: str = ""
     rules: ProductRules = field(default_factory=ProductRules)
@@ -87,6 +88,7 @@ class ProductConfig:
             enabled=bool(raw.get("enabled", True)),
             aliases=[str(a) for a in raw.get("aliases", [])],
             search_queries=[str(q) for q in queries],
+            exclude_terms=[str(e) for e in raw.get("exclude_terms", [])],
             direct_urls={str(k): str(v) for k, v in (raw.get("direct_urls") or {}).items()},
             notes=str(raw.get("notes") or ""),
             rules=ProductRules.from_dict(raw.get("rules")),
@@ -115,6 +117,8 @@ class Offer:
     historical_low_tl: Optional[float] = None
     historical_low_date: str = ""
     historical_days_count: int = 0
+    verified_by_model: str = ""
+    verification_note: str = ""
 
     def effective_discount_pct(self, reference_price: Optional[float] = None) -> Optional[float]:
         if self.price_tl is None or self.price_tl <= 0:

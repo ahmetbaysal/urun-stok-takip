@@ -24,11 +24,18 @@ import time
 from typing import Any, Dict, List, Optional, Set
 from zoneinfo import ZoneInfo
 
+from tracker.ai_verifier import (
+    plan_product_research_with_ai,
+    verify_offers_with_secondary_model,
+)
 from tracker.commands import (
+    NON_SKU_SPEC_RE,
     acknowledge_updates,
     apply_command_effect,
     build_list_message,
     fetch_pending_updates,
+    infer_brand_model_and_name,
+    parse_rule_modifiers,
     register_bot_commands_menu,
 )
 from tracker.dashboard import (
@@ -234,11 +241,30 @@ def execute_product_scan(
             f"  -> Taranıyor: {product.name} ({product.model_code}) [{product.rules.summary_label()}]",
             flush=True,
         )
-        offers = scan_product_across_sites(
+        raw_offers = scan_product_across_sites(
             product,
             site_registry,
             probe_waf_sites=(idx == 0 and target_product_ids is None),
         )
+
+        # Model B (Bağımsız İkinci Yapay Zeka Hakemi — örn. Llama-3.3-70B-Instruct) ile sonuçların doğruluğunu denetle!
+        verif_cache: Dict[str, Any] = state.setdefault("ai_verification_cache", {})
+        offers, ai_rejected, verifier_model = verify_offers_with_secondary_model(
+            product=product,
+            offers=raw_offers,
+            verification_cache=verif_cache,
+        )
+        if ai_rejected:
+            print(
+                f"     🤖 Hakem AI ({verifier_model}) {len(ai_rejected)} adet yanlış/uyumsuz ilanı eledi!",
+                flush=True,
+            )
+        elif verifier_model and any(o.in_stock for o in offers):
+            print(
+                f"     🤖 Hakem AI ({verifier_model}) bulunan tekliflerin doğruluğunu onayladı ✓",
+                flush=True,
+            )
+
         latest_offers_cache[product.id] = offers
         in_stock_list = [o for o in offers if o.in_stock]
         if in_stock_list:
@@ -258,6 +284,8 @@ def execute_product_scan(
             timestamp_iso=now_tr,
             force_notify=force_notify,
         )
+        if verifier_model:
+            updated_prod_state["verified_by_model"] = verifier_model
 
         if decision.should_notify and decision.best_matching_offer is not None:
             msg = format_single_clean_alert(decision.best_matching_offer, decision.reason)
@@ -313,6 +341,7 @@ def handle_incoming_updates_once(
     max_uid: Optional[int] = int(last_uid) if last_uid is not None else None
     any_config_change = False
     products_to_instant_scan: Set[str] = set()
+    research_queries: List[str] = []
     removed_any = False
     requested_full_scan = False
 
@@ -340,6 +369,8 @@ def handle_incoming_updates_once(
             removed_any = True
         if effect.trigger_full_scan:
             requested_full_scan = True
+        if effect.research_query:
+            research_queries.append(effect.research_query)
 
         # 1. KULLANICIYA ANINDA (<1 SN) YANIT GÖNDER!
         if effect.reply_html:
@@ -359,6 +390,14 @@ def handle_incoming_updates_once(
         )
 
     products = load_products(config_path)
+
+    # 1.5. '/arastir' DERİN ARAŞTIRMA + ÇİFT MODEL DOĞRULAMA İSTEKLERİNİ ÇALIŞTIR
+    for rq in research_queries:
+        report_html = run_deep_research_report(rq, state)
+        if dry_run:
+            print(f"  [DRY-RUN Araştırma Raporu]:\n{report_html}", flush=True)
+        else:
+            send_telegram_message(report_html, bot_token=token, chat_id=owner_chat_id)
 
     # 2. YENİ EKLENEN VEYA KURALI DEĞİŞEN ÜRÜNÜ HEMEN ŞİMDİ TARA (~2-3 sn)
     if requested_full_scan:
@@ -436,6 +475,77 @@ def handle_incoming_updates_once(
         save_state(state_path, state)
 
     return True
+
+
+def run_deep_research_report(raw_query: str, state: Dict[str, Any]) -> str:
+    """Model A (GPT-4o-mini) ile sorguyu planlar, 16 mağazayı tarar ve Model B (Llama-3.3-70B) ile çapraz doğrular."""
+    clean_prod, _, direct_urls, _ = parse_rule_modifiers(raw_query)
+    target_text = clean_prod or raw_query.strip()
+    brand, model_code, display_name, aliases = infer_brand_model_and_name(target_text)
+    search_queries = [model_code]
+    planner_used = "Deterministik"
+
+    ai_plan = plan_product_research_with_ai(raw_query)
+    if ai_plan and ai_plan.primary_query and not NON_SKU_SPEC_RE.match(ai_plan.primary_query.strip()):
+        planner_used = ai_plan.planner_model or "GPT-4o-mini"
+        if ai_plan.brand and not brand:
+            brand = ai_plan.brand
+        if ai_plan.canonical_name:
+            display_name = ai_plan.canonical_name
+        for qc in [model_code, ai_plan.primary_query, *ai_plan.alternative_queries]:
+            q_clean = qc.strip()
+            if q_clean and not NON_SKU_SPEC_RE.match(q_clean) and q_clean not in search_queries:
+                search_queries.append(q_clean)
+
+    temp_prod = ProductConfig(
+        id="deep-research-temp",
+        name=display_name,
+        brand=brand,
+        model_code=model_code,
+        aliases=aliases,
+        search_queries=search_queries,
+        direct_urls=direct_urls,
+    )
+    temp_reg = create_site_registry()
+    raw_offers = scan_product_across_sites(temp_prod, temp_reg, probe_waf_sites=False)
+    verif_cache = state.setdefault("ai_verification_cache", {})
+    verified_offers, rejected_list, judge_model = verify_offers_with_secondary_model(
+        product=temp_prod,
+        offers=raw_offers,
+        verification_cache=verif_cache,
+    )
+
+    in_stock = [o for o in verified_offers if o.in_stock]
+    judge_label = judge_model or "Deterministik Sınır Kontrolü"
+
+    lines = [
+        f"🔎 <b>Derin Araştırma Raporu: {html.escape(display_name)}</b>",
+        f"🧠 Planlayıcı: <code>{html.escape(planner_used)}</code> | ⚖️ Hakem: <code>{html.escape(judge_label)}</code>",
+    ]
+    if rejected_list:
+        lines.append(f"🛡️ <i>Hakem model {len(rejected_list)} adet uyumsuz/yanlış varyant ilanı eledi.</i>")
+
+    if not in_stock:
+        lines.append("\n🔴 Şu an taranan mağazalarda doğrulanmış stok bulunamadı.")
+        lines.append(f"💡 Takibe almak için: <code>/ekle {html.escape(display_name)}</code>")
+        return "\n".join(lines)
+
+    hist_lows = [o.historical_low_tl for o in in_stock if o.historical_low_tl is not None]
+    hist_dates = [o.historical_low_date for o in in_stock if o.historical_low_date]
+    if hist_lows:
+        d_note = f" ({hist_dates[0]})" if hist_dates else ""
+        lines.append(f"📉 Son 30 Gün Dip Fiyat: <b>{html.escape(format_price_tl(min(hist_lows)))}</b>{html.escape(d_note)}")
+
+    lines.append(f"\n🟢 <b>Doğrulanmış En Uygun {min(5, len(in_stock))} Mağaza:</b>")
+    for idx, off in enumerate(in_stock[:5], start=1):
+        inst_part = f" | 💳 {html.escape(off.installment_note)}" if off.installment_note else ""
+        lines.append(
+            f"<b>{idx}.</b> <b>{html.escape(format_price_tl(off.price_tl))}</b> — {html.escape(off.seller)}{inst_part}\n"
+            f"   🔗 {html.escape(off.url)}"
+        )
+
+    lines.append(f"\n💡 Takibe eklemek için:\n<code>/ekle {html.escape(display_name)} son 30 gün en düşük fiyat</code>")
+    return "\n".join(lines)
 
 
 def run_daemon_loop(

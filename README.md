@@ -7,16 +7,16 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 22:04` | ⏱️ **Sıklık:** Her 30 dakikada bir (`GitHub Actions`)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 22:12` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
-| Model Kodu | Ürün Adı | Durum | En Uygun Fiyat | Mağaza / Satıcı | Taksit | Aktif Kural | Son Stok Görülme |
+| Model Kodu / Sorgu | Ürün Adı | Durum | En Uygun Fiyat | Mağaza / Satıcı | Taksit | Aktif Kural | AI Doğrulama |
 |---|---|---|---|---|---|---|---|
-| `MTP-E735AR-1AV` | Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
-| `MTP-E735AR-7AV` | Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
-| `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
-| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (4 mağaza) | **144.399,00 TL** | [troy e-store](https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029) | Peşin fiyatına 6 taksit | Son 30 Gün En Düşük Fiyat | 2026-12-25 22:04 |
+| `MTP-E735AR-1AV` | Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
+| `MTP-E735AR-7AV` | Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
+| `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
+| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (4 teklif) | **144.399,00 TL** | [troy e-store](https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029) | Peşin fiyatına 6 taksit | Son 30 Gün En Düşük Fiyat | 🛡️ Deterministik |
 
 ### 🧾 Hangi Ürün, Ne Zaman, Nerede, Kaç TL'ye Bulundu? (Güncel Kayıtlar)
 
@@ -41,9 +41,9 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 |---|---|---|---|---|---|
 | **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **ShopCasio (Casio Resmi Online Mağaza)** | Resmi Mağaza | `shopcasio.ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
-| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Pazaryeri Taraması) | **4 teklif** |
+| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **8 teklif** |
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
-| **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
+| **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **2 teklif** |
 | **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 | **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
@@ -53,6 +53,8 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | **Gündüz Saat** | Yetkili Saat Bayisi | `gunduzsaat.com.tr` | Doğrudan Mağaza Taraması | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Marka Saatçilik** | Yetkili Saat Bayisi | `markasaatcilik.com` | Doğrudan Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Beymen** | Lüks & Resmi Perakende | `beymen.com` | Doğrudan Arama Kontrolü | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Troy (Apple Premium Partner)** | Apple Yetkili Satıcı | `troyestore.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | **4 teklif** |
+| **Gürgençler (Apple Premium Partner)** | Apple Yetkili Satıcı | `gurgencler.com.tr` | Doğrudan Katalog Araması + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 <!-- LIVE_DASHBOARD_END -->
 
 ---
@@ -99,11 +101,14 @@ Repoya girmeden doğrudan telefonunuzdaki Telegram botunuza komut göndererek ye
 | `/ekle` *(indirimli)* | `/ekle Sony WH-1000XM5 \| fiyat:13500 \| indirim:15` | Hedef fiyat ve minimum `%15` indirim şartıyla ekler (doğrudan ürün linki de yapıştırabilirsiniz). |
 | `/kural` | `/kural MTP-E735AR-1AV \| fiyat:5500 \| taksit:6` | Mevcut bir ürünün fiyat/taksit/indirim kurallarını günceller (`sifirla` ile sadece stoka döner). |
 | `/sil` | `/sil MTP-E735D-1AV` *(veya `/sil 4`)* | Ürünü takipten çıkarır ve ana ekran tablosundan kaldırır. |
+| `/arastir` | `/arastir Apple MacBook Pro M6 24GB 1TB` | Ürünü takibe eklemeden 16 mağazada derinlemesine araştırır ve **ikinci AI modelinde** doğrulayıp en ucuz 5 mağazayı raporlar. |
 | `/liste` | `/liste` | Aktif takip edilen tüm ürünleri, numaralarını ve son stok durumlarını **anında** listeler. |
-| `/tara` | `/tara` | 30 dakikalık periyodu beklemeden 14 siteyi **hemen o saniye** tarar ve tabloyu günceller. |
+| `/tara` | `/tara` | 30 dakikalık periyodu beklemeden 16 siteyi **hemen o saniye** tarar ve tabloyu günceller. |
 | `/yardim` | `/yardim` | Tüm komut örneklerini Telegram'da **anında** gösterir. |
 
-> ⚡ **Anlık Yanıt (7/24 Long-Polling):** Bot GitHub Actions üzerinde kesintisiz *Long-Polling + Otomatik Devir* modunda çalışır. Telegram'dan komutu gönderdiğiniz saniyede (**< 1 sn**) yanıt verir, yeni eklenen ürünü hemen o anda tarar ve `config/products.json` ile bu ana ekranı otomatik günceller.
+> 🧠 **Çift Modelli Yapay Zeka & Çapraz Doğrulama (`GitHub Models`):**
+> 1. **Planlayıcı Model (`openai/gpt-4o-mini`):** Doğal dilde yazdığınız ürün taleplerini ve kuralları analiz eder, çoklu arama sorguları ve varyant filtreleri üretir.
+> 2. **Bağımsız Hakem Model (`meta/Llama-3.3-70B-Instruct`):** Tamamen farklı bir model ailesi kullanarak sitelerden dönen aday ürünlerin marka, model, çip, RAM/SSD kapasitesi ve aksesuar/replika durumunu bağımsız olarak denetler; yanlış eşleşmeleri eler.
 
 ---
 

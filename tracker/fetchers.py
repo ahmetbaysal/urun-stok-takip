@@ -175,6 +175,20 @@ def create_site_registry() -> Dict[str, SiteScanStatus]:
             domain="beymen.com",
             method="Doğrudan Arama Kontrolü",
         ),
+        SiteScanStatus(
+            key="troy",
+            name="Troy (Apple Premium Partner)",
+            category="Apple Yetkili Satıcı",
+            domain="troyestore.com",
+            method="Doğrudan Arama + JSON-LD + Akakçe Beslemesi",
+        ),
+        SiteScanStatus(
+            key="gurgencler",
+            name="Gürgençler (Apple Premium Partner)",
+            category="Apple Yetkili Satıcı",
+            domain="gurgencler.com.tr",
+            method="Doğrudan Katalog Araması + JSON-LD",
+        ),
     ]
     return {s.key: s for s in sites}
 
@@ -386,12 +400,12 @@ def _map_platform_key_from_seller(seller_name: str, offer_url: str) -> Tuple[str
         ("shopcasio", "ShopCasio", "shopcasio"),
         ("saatvesaat", "Saat & Saat", "saatvesaat"),
         ("beymen", "Beymen", "beymen"),
-        ("troyestore", "Troy (Apple Yetkili)", None),
-        ("troy e-store", "Troy (Apple Yetkili)", None),
+        ("troyestore", "Troy (Apple Yetkili)", "troy"),
+        ("troy e-store", "Troy (Apple Yetkili)", "troy"),
         ("pozitif teknoloji", "Pozitif Teknoloji", None),
         ("pt.com.tr", "Pozitif Teknoloji", None),
-        ("gürgençler", "Gürgençler", None),
-        ("gurgencler", "Gürgençler", None),
+        ("gürgençler", "Gürgençler", "gurgencler"),
+        ("gurgencler", "Gürgençler", "gurgencler"),
         ("mediamarkt", "MediaMarkt", None),
         ("teknosa", "Teknosa", None),
         ("vatanbilgisayar", "Vatan Bilgisayar", None),
@@ -451,35 +465,64 @@ def scan_akakce(product: ProductConfig, registry: Dict[str, SiteScanStatus]) -> 
     if product.direct_urls.get("akakce"):
         candidate_pages.append(product.direct_urls["akakce"])
 
-    # Model kodu ile Akakçe araması
-    q = urllib.parse.quote(product.model_code)
-    st, s_html, err = http_get(f"https://www.akakce.com/arama/?q={q}")
-    ak_status.checked_count += 1
-    if st == 200 and s_html:
-        ak_status.status = "✅ Aktif (Çoklu Pazaryeri Taraması)"
-        hrefs = sorted(set(re.findall(r'href=["\'](/[^"\']+\.html)["\']', s_html, re.IGNORECASE)))
-        for h in hrefs:
-            if matches_product_model(h, product.model_code, product.aliases):
-                full = "https://www.akakce.com" + h
-                if full not in candidate_pages:
-                    candidate_pages.append(full)
-        # Ayrıca kart başlıklarında eşleşme olup URL'de kısa kod geçen sayfaları yakala
-        for li in re.findall(r"<li[^>]*data-pr=[^>]*>.*?</li>", s_html, re.IGNORECASE | re.DOTALL):
-            title_m = re.findall(r'title=["\']([^"\']+)["\']', li, re.IGNORECASE)
-            href_m = re.findall(r'href=["\'](/[^"\']+\.html)["\']', li, re.IGNORECASE)
-            if href_m and any(matches_product_model(t, product.model_code, product.aliases) for t in title_m):
-                full = "https://www.akakce.com" + href_m[0]
-                if full not in candidate_pages:
-                    candidate_pages.append(full)
-    elif ak_status.status == "Bekliyor":
-        ak_status.status = f"⚠️ {err or st}"
+    # Model kodu + AI tarafından üretilen alternatif arama sorguları ile çoklu Akakçe taraması
+    queries_to_run: List[str] = []
+    for cand_q in [product.model_code, *product.search_queries]:
+        cq = cand_q.strip()
+        if cq and cq not in queries_to_run:
+            queries_to_run.append(cq)
+
+    for raw_q in queries_to_run[:2]:
+        q = urllib.parse.quote(raw_q)
+        st, s_html, err = http_get(f"https://www.akakce.com/arama/?q={q}")
+        ak_status.checked_count += 1
+        if st == 200 and s_html:
+            ak_status.status = "✅ Aktif (Çoklu Sorgu & Varyant Taraması)"
+            hrefs = sorted(set(re.findall(r'href=["\'](/[^"\']+\.html)["\']', s_html, re.IGNORECASE)))
+            for h in hrefs:
+                if matches_product_model(h, product.model_code, product.aliases):
+                    full = "https://www.akakce.com" + h
+                    if full not in candidate_pages:
+                        candidate_pages.append(full)
+            for li in re.findall(r"<li[^>]*data-pr=[^>]*>.*?</li>", s_html, re.IGNORECASE | re.DOTALL):
+                title_m = re.findall(r'title=["\']([^"\']+)["\']', li, re.IGNORECASE)
+                href_m = re.findall(r'href=["\'](/[^"\']+\.html)["\']', li, re.IGNORECASE)
+                if href_m and any(matches_product_model(t, product.model_code, product.aliases) for t in title_m):
+                    full = "https://www.akakce.com" + href_m[0]
+                    if full not in candidate_pages:
+                        candidate_pages.append(full)
+        elif ak_status.status == "Bekliyor":
+            ak_status.status = f"⚠️ {err or st}"
+        if len(candidate_pages) >= 3:
+            break
 
     offers: List[Offer] = []
-    for page_url in candidate_pages[:2]:
+    visited_pages = set()
+    idx_page = 0
+    while idx_page < len(candidate_pages) and len(visited_pages) < 3:
+        page_url = candidate_pages[idx_page]
+        idx_page += 1
+        if page_url in visited_pages:
+            continue
+        visited_pages.add(page_url)
+
         pst, p_html, _ = http_get(page_url)
         ak_status.checked_count += 1
         if pst != 200 or not p_html:
             continue
+
+        # ProductGroup sayfasında eşleşen alt renk/kod varyantlarını (hasVariant) da kuyruğa ekle!
+        for ld_var in extract_jsonld_objects(p_html):
+            if ld_var.get("@type") == "ProductGroup" and isinstance(ld_var.get("hasVariant"), list):
+                for v_item in ld_var["hasVariant"]:
+                    if not isinstance(v_item, dict):
+                        continue
+                    v_name = html_lib.unescape(str(v_item.get("name") or ""))
+                    v_url = str(v_item.get("url") or "")
+                    if v_url and v_url not in candidate_pages and matches_product_model(
+                        f"{v_name} {v_url}", product.model_code, product.aliases
+                    ):
+                        candidate_pages.append(v_url)
 
         # Akakçe günlük fiyat geçmişi tablosundan son N günün en düşük fiyatını çıkar
         hist_low_tl, hist_low_date, hist_days_count = parse_akakce_historical_low(
@@ -965,6 +1008,29 @@ def scan_product_across_sites(
                     f"https://www.markasaatcilik.com/Arama?q={q}",
                     registry,
                     is_official_store=True,
+                ),
+            ]
+        )
+    else:
+        tasks.extend(
+            [
+                lambda: scan_generic_jsonld_site(
+                    product,
+                    "troy",
+                    "Troy (Apple Yetkili)",
+                    f"https://www.troyestore.com/ara?q={q}",
+                    registry,
+                    is_official_store=True,
+                    covered_by_akakce=True,
+                ),
+                lambda: scan_generic_jsonld_site(
+                    product,
+                    "gurgencler",
+                    "Gürgençler (Apple Yetkili)",
+                    f"https://www.gurgencler.com.tr/catalogsearch/result/?q={q}",
+                    registry,
+                    is_official_store=True,
+                    covered_by_akakce=True,
                 ),
             ]
         )

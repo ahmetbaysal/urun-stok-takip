@@ -29,6 +29,8 @@ def format_single_clean_alert(offer: Offer, reason: str = "") -> str:
         lines.append(f"💳 Taksit: {html.escape(offer.installment_note)}")
     if reason and reason != "Stoğa girdi":
         lines.append(f"🎯 Koşul: {html.escape(reason)}")
+    if offer.verified_by_model:
+        lines.append(f"🤖 Doğrulama: {html.escape(offer.verified_by_model)} ✓")
     lines.append(f"🔗 {html.escape(offer.url)}")
     return "\n".join(lines)
 
