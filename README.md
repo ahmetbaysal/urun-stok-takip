@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 21:40` | ⏱️ **Sıklık:** Her 30 dakikada bir (`GitHub Actions`)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 21:48` | ⏱️ **Sıklık:** Her 30 dakikada bir (`GitHub Actions`)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -16,12 +16,13 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | `MTP-E735AR-1AV` | Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
 | `MTP-E735AR-7AV` | Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
 | `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
-| `MTP-E735D-1AV` | Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran) | 🟢 **STOKTA** (13 mağaza) | **5.669,10 TL** | [n11/buraksaat](https://www.n11.com/urun/casio-mtp-e735d-1avdf-gri-erkek-kol-saati-74446635?magaza=buraksaat) | 12 taksite kadar (vade farklı/kart bazlı) | Stok Takibi | 2026-12-25 21:40 |
+| `MTP-E735D-1AV` | Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran) | 🟢 **STOKTA** (13 mağaza) | **5.669,10 TL** | [n11/novasaat](https://www.n11.com/urun/casio-mtp-e735d-1avdf-gri-erkek-kol-saati-74446635?magaza=novasaat) | 12 taksite kadar (vade farklı/kart bazlı) | Stok Takibi | 2026-12-25 21:48 |
 
 ### 🧾 Hangi Ürün, Ne Zaman, Nerede, Kaç TL'ye Bulundu? (Güncel Kayıtlar)
 
 | Bulunma Tarihi (TR) | Model | Ürün | Nerede (Mağaza/Satıcı) | Fiyat | Taksit | Stok | Link |
 |---|---|---|---|---|---|---|---|
+| `2026-12-25 21:48` | `MTP-E735D-1AV` | Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran) | **n11/novasaat** | **5.669,10 TL** | 12 taksite kadar (vade farklı/kart bazlı) | Stokta 25+ adet | [Ürüne Git](https://www.n11.com/urun/casio-mtp-e735d-1avdf-gri-erkek-kol-saati-74446635?magaza=novasaat) |
 | `2026-12-25 21:04` | `MTP-E735D-1AV` | Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran) | **Pazarama/saatmarketimiz** | **7.266,55 TL** | — | Stokta | [Ürüne Git](https://www.pazarama.com/kol-saati-mtp-e735d-1avdf-p-4549526401091) |
 | `2026-12-25 21:04` | `MTP-E735D-1AV` | Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran) | **ShopCasio (Resmi Distribütör)** | **7.266,55 TL** | — | Stokta | [Ürüne Git](https://shopcasio.ersasaat.com.tr/casio-mtp-e735d-1avdf-kol-saati-d2) |
 | `2026-12-25 21:04` | `MTP-E735D-1AV` | Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran) | **Ersa Saat (Resmi Distribütör)** | **7.266,55 TL** | — | Stokta | [Ürüne Git](https://www.ersasaat.com.tr/casio-mtp-e735d-1avdf-kol-saati-d36) |
@@ -41,7 +42,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
 | **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 | **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **2 teklif** |
-| **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ⚠️ HTTP 503 | 0 |
 | **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **4 teklif** |
 | **Pazarama** | E-Ticaret Pazaryeri | `pazarama.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ⚠️ HTTP 403 | 0 |
 | **İdefix** | E-Ticaret Pazaryeri | `idefix.com` | Doğrudan Ürün JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | **5 teklif** |
