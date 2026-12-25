@@ -118,6 +118,30 @@
         "official_sellers_only": false,
         "anti_fake_min_price_tl": 2000.0
       }
+    },
+    {
+      "id": "apple-macbook-air-m5-24gb-fiyat-90-bin-altina-gelirse",
+      "brand": "Apple",
+      "model_code": "Apple MacBook Air M5 24GB fiyat 90 bin altına gelirse",
+      "name": "Apple MacBook Air M5 24GB Fiyat 90 Bin Altına Gelirse",
+      "enabled": true,
+      "aliases": [],
+      "search_queries": [
+        "Apple MacBook Air M5 24GB fiyat 90 bin altına gelirse"
+      ],
+      "exclude_terms": [],
+      "direct_urls": {},
+      "notes": "Telegram üzerinden anlık eklendi.",
+      "rules": {
+        "notify_on_stock": true,
+        "max_price_tl": null,
+        "min_discount_pct": null,
+        "reference_price_tl": null,
+        "min_installments": null,
+        "lowest_ndays": null,
+        "official_sellers_only": false,
+        "anti_fake_min_price_tl": null
+      }
     }
   ]
 }

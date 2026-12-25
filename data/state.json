@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-25 22:03",
+  "last_run_at": "2026-12-25 22:17",
   "products": {
     "casio-mtp-e735ar-1av": {
       "product_id": "casio-mtp-e735ar-1av",
@@ -94,8 +94,31 @@
           "price": 144399.0
         }
       ]
+    },
+    "apple-macbook-air-m5-24gb-fiyat-90-bin-altina-gelirse": {
+      "product_id": "apple-macbook-air-m5-24gb-fiyat-90-bin-altina-gelirse",
+      "model_code": "Apple MacBook Air M5 24GB fiyat 90 bin altına gelirse",
+      "name": "Apple MacBook Air M5 24GB Fiyat 90 Bin Altına Gelirse",
+      "in_stock": false,
+      "was_qualifying": false,
+      "official_in_stock": false,
+      "offer_count": 0,
+      "last_checked_at": "2026-12-25 22:17",
+      "last_seen_in_stock_at": null,
+      "last_seen_best_price_tl": null,
+      "last_seen_best_store": null,
+      "last_seen_best_url": null,
+      "historical_nday_low_tl": null,
+      "historical_nday_low_date": "2026-12-25",
+      "lowest_price_tl": null,
+      "highest_price_tl": null,
+      "last_notified_at": null,
+      "last_notified_price_tl": null,
+      "last_notified_store": null,
+      "price_samples": []
     }
   },
-  "last_telegram_update_id": 564986218,
-  "last_scan_epoch": 1798225446
+  "last_telegram_update_id": 564986220,
+  "last_scan_epoch": 1798225446,
+  "ai_verification_cache": {}
 }
