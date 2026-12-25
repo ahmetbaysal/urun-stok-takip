@@ -7,7 +7,10 @@
       "model_code": "MTP-E735AR-1AV",
       "name": "Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran)",
       "enabled": true,
-      "aliases": ["MTP-E735AR-1AVDF", "MTPE735AR1AV"],
+      "aliases": [
+        "MTP-E735AR-1AVDF",
+        "MTPE735AR1AV"
+      ],
       "direct_urls": {
         "ersasaat": "https://www.ersasaat.com.tr/casio-standart-mtp-e735ar-1avdf-kol-saati-d36",
         "shopcasio": "https://shopcasio.ersasaat.com.tr/casio-standart-mtp-e735ar-1avdf-kol-saati-d2"
@@ -29,7 +32,10 @@
       "model_code": "MTP-E735AR-7AV",
       "name": "Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran)",
       "enabled": true,
-      "aliases": ["MTP-E735AR-7AVDF", "MTPE735AR7AV"],
+      "aliases": [
+        "MTP-E735AR-7AVDF",
+        "MTPE735AR7AV"
+      ],
       "direct_urls": {
         "ersasaat": "https://www.ersasaat.com.tr/casio-standart-mtp-e735ar-7avdf-kol-saati-d36",
         "shopcasio": "https://shopcasio.ersasaat.com.tr/casio-standart-mtp-e735ar-7avdf-kol-saati-d2"
@@ -51,37 +57,15 @@
       "model_code": "MTP-E735AR-2A1V",
       "name": "Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran)",
       "enabled": true,
-      "aliases": ["MTP-E735AR-2A1VDF", "MTPE735AR2A1V"],
+      "aliases": [
+        "MTP-E735AR-2A1VDF",
+        "MTPE735AR2A1V"
+      ],
       "direct_urls": {
         "ersasaat": "https://www.ersasaat.com.tr/casio-standart-mtp-e735ar-2a1vdf-kol-saati-d36",
         "shopcasio": "https://shopcasio.ersasaat.com.tr/casio-standart-mtp-e735ar-2a1vdf-kol-saati-d2"
       },
       "notes": "Doğu Arap rakamlı buz mavisi kadran. Şu an sadece stok takibi aktif.",
-      "rules": {
-        "notify_on_stock": true,
-        "max_price_tl": null,
-        "min_discount_pct": null,
-        "reference_price_tl": null,
-        "min_installments": null,
-        "official_sellers_only": false,
-        "anti_fake_min_price_tl": 1500.0
-      }
-    },
-    {
-      "id": "casio-mtp-e735d-1av",
-      "brand": "Casio",
-      "model_code": "MTP-E735D-1AV",
-      "name": "Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran)",
-      "enabled": true,
-      "aliases": ["MTP-E735D-1AVDF", "MTPE735D1AV"],
-      "direct_urls": {
-        "ersasaat": "https://www.ersasaat.com.tr/casio-mtp-e735d-1avdf-kol-saati-d36",
-        "shopcasio": "https://shopcasio.ersasaat.com.tr/casio-mtp-e735d-1avdf-kol-saati-d2",
-        "akakce": "https://www.akakce.com/kol-saati/en-ucuz-casio-standart-mtp-e735d-1avdf-celik-kordon-gumus-siyah-erkek-fiyati,1018732177.html",
-        "amazon": "https://www.amazon.com.tr/dp/B0F3775BRB",
-        "idefix": "https://www.idefix.com/casio-mtp-e735d-1avdf-erkek-kol-saati-p-16799677"
-      },
-      "notes": "Sekizgen kasa siyah kadran. Şu an sadece stok takibi aktif.",
       "rules": {
         "notify_on_stock": true,
         "max_price_tl": null,

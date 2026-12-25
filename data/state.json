@@ -57,27 +57,8 @@
       "last_notified_at": null,
       "last_notified_price_tl": null,
       "last_notified_store": null
-    },
-    "casio-mtp-e735d-1av": {
-      "product_id": "casio-mtp-e735d-1av",
-      "model_code": "MTP-E735D-1AV",
-      "name": "Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran)",
-      "in_stock": true,
-      "was_qualifying": true,
-      "official_in_stock": true,
-      "offer_count": 13,
-      "last_checked_at": "2026-12-25 21:53",
-      "last_seen_in_stock_at": "2026-12-25 21:53",
-      "last_seen_best_price_tl": 5669.1,
-      "last_seen_best_store": "n11/novasaat",
-      "last_seen_best_url": "https://www.n11.com/urun/casio-mtp-e735d-1avdf-gri-erkek-kol-saati-74446635?magaza=novasaat",
-      "lowest_price_tl": 5669.1,
-      "highest_price_tl": 5669.1,
-      "last_notified_at": "2026-12-25 21:40",
-      "last_notified_price_tl": 5669.1,
-      "last_notified_store": "n11/buraksaat"
     }
   },
-  "last_telegram_update_id": 564986208,
+  "last_telegram_update_id": 564986211,
   "last_scan_epoch": 1798224832
 }

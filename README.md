@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 21:53` | ⏱️ **Sıklık:** Her 30 dakikada bir (`GitHub Actions`)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-25 21:55` | ⏱️ **Sıklık:** Her 30 dakikada bir (`GitHub Actions`)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -16,7 +16,6 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | `MTP-E735AR-1AV` | Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
 | `MTP-E735AR-7AV` | Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
 | `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | Henüz görülmedi |
-| `MTP-E735D-1AV` | Casio MTP-E735D-1AV (Sekizgen Çelik Kasa - Siyah Kadran) | 🟢 **STOKTA** (13 mağaza) | **5.669,10 TL** | [n11/novasaat](https://www.n11.com/urun/casio-mtp-e735d-1avdf-gri-erkek-kol-saati-74446635?magaza=novasaat) | 12 taksite kadar (vade farklı/kart bazlı) | Stok Takibi | 2026-12-25 21:53 |
 
 ### 🧾 Hangi Ürün, Ne Zaman, Nerede, Kaç TL'ye Bulundu? (Güncel Kayıtlar)
 
