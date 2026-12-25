@@ -157,6 +157,121 @@ def acknowledge_updates(token: str, next_offset: int) -> None:
         pass
 
 
+# ---------------------------------------------------------------------------
+# Doğal dil yardımcıları: "90 bin altına gelirse", "1,5 milyon", "yazim hatası düzeltme"
+# ---------------------------------------------------------------------------
+_MONEY_RE = re.compile(
+    r"(?<![A-Za-z0-9\-])(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*(bin|k|milyon)?\s*(tl|₺|lira)?(?![A-Za-z0-9%])",
+    re.IGNORECASE,
+)
+_PRICE_TRIGGER_AFTER = re.compile(
+    r"\s*(?:(?:ve|veya|ya\s*da)\s+)?(?:alt[ıi]na|alt[ıi]nda|alt[ıi]ya|alt[ıi]|d[üu][şs]erse|d[üu][şs][üu]nce|inerse|inince|gelirse|gelince|olursa|olunca|kadar|a\s*d[üu][şs]erse)\b",
+    re.IGNORECASE,
+)
+_PRICE_TRIGGER_BEFORE = re.compile(
+    r"(?:fiyat[ıi]?|hedef|b[üu]t[çc]e|max(?:imum)?|en\s*fazla|limit)\s*[:=]?\s*$",
+    re.IGNORECASE,
+)
+_FILLER_WORDS = {
+    "fiyat", "fiyatı", "fiyati", "gelirse", "gelince", "düşerse", "duserse", "düşünce", "inerse",
+    "inince", "olursa", "olunca", "altına", "altina", "altında", "altinda", "altı", "bildir",
+    "haber", "ver", "bana", "söyle", "soyle", "hedef", "bütçe", "butce", "kadar", "tl", "bin",
+    "lira", "iken", "yapilirsa", "yapılırsa", "yapilabilsin", "yapılabilsin", "olsun", "takip",
+    "et", "zaman", "olduğunda", "oldugunda", "en", "az", "ve", "veya", "ya", "da",
+}
+_TYPO_VOCAB = [
+    "macbook", "iphone", "ipad", "airpods", "imac", "apple", "samsung", "galaxy", "playstation",
+    "xiaomi", "lenovo", "thinkpad", "huawei", "nintendo", "dyson", "logitech", "sony", "casio",
+    "seiko", "citizen", "garmin", "asus", "kindle", "watch", "ultra",
+]
+
+
+def normalize_product_typos(text: str) -> Tuple[str, List[str]]:
+    """'macboo' -> 'MacBook' gibi bariz marka/aile yazım hatalarını düzeltir."""
+    import difflib
+
+    corrections: List[str] = []
+    out_tokens: List[str] = []
+    for tok in text.split():
+        low = tok.lower()
+        if len(low) >= 5 and low.isalpha() and low not in _TYPO_VOCAB:
+            m = difflib.get_close_matches(low, _TYPO_VOCAB, n=1, cutoff=0.84)
+            if m:
+                fixed = {"macbook": "MacBook", "iphone": "iPhone", "ipad": "iPad", "airpods": "AirPods",
+                         "imac": "iMac", "playstation": "PlayStation"}.get(m[0], m[0].capitalize())
+                corrections.append(f"{tok} → {fixed}")
+                out_tokens.append(fixed)
+                continue
+        out_tokens.append(tok)
+    return " ".join(out_tokens), corrections
+
+
+def _money_value(num: str, unit: Optional[str]) -> Optional[float]:
+    s = num.strip()
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
+        value = float(s.replace(".", ""))
+    else:
+        value = float(s.replace(",", "."))
+    u = (unit or "").lower()
+    if u in ("bin", "k"):
+        value *= 1_000
+    elif u == "milyon":
+        value *= 1_000_000
+    return value if value > 0 else None
+
+
+def extract_natural_rules(text: str, rules_patch: Dict[str, Any]) -> str:
+    """Serbest metindeki fiyat, taksit ve indirim ifadelerini kurala çevirir; kalan metni döndürür.
+
+    Örnekler: '90 bin altına gelirse', 'fiyat 85.000 tl altına', '1,5 milyon', 'en az 6 taksit',
+    'yüzde 20 indirim', '%15 indirim'.
+    """
+    # Taksit: '6 taksit', '6 ay taksit', 'taksit 6'
+    m_inst = re.search(r"\b(?:en\s*az\s*)?(\d{1,2})\s*(?:ay\s*)?taksit(?:li|le)?\b", text, re.I) or re.search(
+        r"\btaksit(?:li)?\s*[:=]?\s*(\d{1,2})\b", text, re.I
+    )
+    if m_inst and 2 <= int(m_inst.group(1)) <= 18:
+        rules_patch.setdefault("min_installments", int(m_inst.group(1)))
+        text = text[: m_inst.start()] + " " + text[m_inst.end() :]
+
+    # İndirim: 'yüzde 20 indirim', '%20 indirim', '20% indirim'
+    m_disc = re.search(r"\by[üu]zde\s*(\d{1,2})\s*(?:indirim)?", text, re.I) or re.search(
+        r"%\s*(\d{1,2})\s*(?:indirim)?|\b(\d{1,2})\s*%\s*(?:indirim)?", text, re.I
+    )
+    if m_disc:
+        g = next((x for x in m_disc.groups() if x), None)
+        if g:
+            rules_patch.setdefault("min_discount_pct", float(g))
+            text = text[: m_disc.start()] + " " + text[m_disc.end() :]
+
+    # Fiyat: ilk geçerli para ifadesini bul
+    if "max_price_tl" not in rules_patch:
+        for m in _MONEY_RE.finditer(text):
+            value = _money_value(m.group(1), m.group(2))
+            if value is None:
+                continue
+            has_unit = bool(m.group(2) or m.group(3))
+            after = _PRICE_TRIGGER_AFTER.match(text, m.end())
+            before = _PRICE_TRIGGER_BEFORE.search(text[max(0, m.start() - 25) : m.start()])
+            if not (after or before or (has_unit and value >= 50)):
+                continue
+            if not after and not before and value < 100:
+                continue
+            rules_patch["max_price_tl"] = value
+            start = m.start()
+            if before:
+                start = max(0, m.start() - 25) + before.start()
+            end = after.end() if after else m.end()
+            text = text[:start] + " " + text[end:]
+            break
+    return text
+
+
+def _strip_filler_words(text: str) -> str:
+    kept = [w for w in re.split(r"\s+", text) if w.strip(":;,.").lower() not in _FILLER_WORDS]
+    return " ".join(w.strip(":;,") for w in kept).strip()
+
+
 def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, str], bool]:
     """Komut metnindeki URL'leri ve fiyat/taksit/indirim/'son 30 gün en düşük fiyat' kurallarını ayrıştırır."""
     direct_urls: Dict[str, str] = {}
@@ -208,6 +323,7 @@ def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, 
         return s
 
     text = _extract_ndays_phrases(text)
+    text = extract_natural_rules(text, rules_patch)
 
     segments = [seg.strip() for seg in text.split("|")]
     product_parts: List[str] = []
@@ -278,7 +394,7 @@ def parse_rule_modifiers(raw_text: str) -> Tuple[str, Dict[str, Any], Dict[str, 
         if cleaned_piece and (idx == 0 or not matched_any_kv):
             product_parts.append(cleaned_piece)
 
-    clean_product_str = " ".join(product_parts).strip()
+    clean_product_str = _strip_filler_words(" ".join(product_parts).strip())
     return clean_product_str, rules_patch, direct_urls, reset_rules
 
 
@@ -550,6 +666,8 @@ def apply_command_effect(
                 )
             )
         clean_prod, rules_patch, direct_urls, _ = parse_rule_modifiers(arg_text)
+        clean_prod, typo_fixes = normalize_product_typos(clean_prod)
+        typo_note = ("\n✏️ Düzeltildi: " + ", ".join(typo_fixes)) if typo_fixes else ""
         if not clean_prod:
             return CommandEffect(
                 reply_html="⚠️ Ürün adı veya model kodu algılanamadı. Örnek: <code>/ekle Casio A168WA</code>"
@@ -560,7 +678,7 @@ def apply_command_effect(
         # Model A (GPT-4o-mini) aktifse doğal dil sorgusunu derin araştırma planıyla zenginleştir
         search_queries: List[str] = [model_code]
         exclude_terms: List[str] = []
-        planner_badge = ""
+        planner_badge = typo_note
         ai_plan = plan_product_research_with_ai(arg_text)
         if ai_plan and ai_plan.primary_query and not NON_SKU_SPEC_RE.match(ai_plan.primary_query.strip()):
             if ai_plan.brand and not brand:
@@ -577,7 +695,7 @@ def apply_command_effect(
                 if rv is not None and rules_patch.get(rk) is None:
                     rules_patch[rk] = rv
             if ai_plan.planner_model:
-                planner_badge = f"\n🧠 Planlayıcı AI: <code>{html.escape(ai_plan.planner_model)}</code> + Hakem AI doğrulaması aktif"
+                planner_badge += f"\n🧠 Planlayıcı AI: <code>{html.escape(ai_plan.planner_model)}</code> + Hakem AI doğrulaması aktif"
 
         existing_idx = find_product_index(raw_products, model_code)
 

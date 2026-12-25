@@ -114,5 +114,35 @@ class TelegramCommandsTests(unittest.TestCase):
         self.assertEqual(added["rules"]["lowest_ndays"], 30)
 
 
+    def test_natural_language_price_typo_and_installments(self) -> None:
+        eff = apply_command_effect(
+            "/ekle apple macboo air m5 24gb fiyat 90 bin altına gelirse :",
+            self.config_data,
+            self.state_products,
+        )
+        added = self.config_data["products"][-1]
+        self.assertEqual(added["rules"]["max_price_tl"], 90000.0)
+        self.assertIn("macbook", added["model_code"].lower())
+        self.assertNotIn("gelirse", added["model_code"].lower())
+        self.assertIn("macboo → MacBook", eff.reply_html or "")
+
+        apply_command_effect(
+            "/ekle iphone 16 pro 256gb 55.000 tl altına düşerse 6 taksit",
+            self.config_data,
+            self.state_products,
+        )
+        p2 = self.config_data["products"][-1]
+        self.assertEqual(p2["rules"]["max_price_tl"], 55000.0)
+        self.assertEqual(p2["rules"]["min_installments"], 6)
+
+        # Donanım rakamları (24gb, 256gb) asla fiyat sanılmamalı
+        apply_command_effect("/ekle Apple MacBook Pro M6 24GB 1TB", self.config_data, self.state_products)
+        self.assertIsNone(self.config_data["products"][-1]["rules"]["max_price_tl"])
+
+        # /kural da doğal dili anlamalı
+        apply_command_effect("/kural 1 fiyat 80 bin altına gelirse", self.config_data, self.state_products)
+        self.assertEqual(self.config_data["products"][0]["rules"]["max_price_tl"], 80000.0)
+
+
 if __name__ == "__main__":
     unittest.main()
