@@ -2,7 +2,7 @@
 
 import unittest
 
-from tracker.commands import apply_single_command
+from tracker.commands import apply_command_effect, apply_single_command
 
 
 class TelegramCommandsTests(unittest.TestCase):
@@ -85,6 +85,19 @@ class TelegramCommandsTests(unittest.TestCase):
         self.assertIn("Takipten çıkarıldı", del_reply2 or "")
         self.assertEqual(len(self.config_data["products"]), 0)
         self.assertNotIn("casio-mtp-e735ar-1av", self.state_products)
+
+    def test_instant_scan_triggers_and_natural_commands(self) -> None:
+        eff_scan = apply_command_effect("/tara", self.config_data, self.state_products)
+        self.assertTrue(eff_scan.trigger_full_scan)
+        self.assertIn("Anlık tarama başlatıldı", eff_scan.reply_html or "")
+
+        # '/' koymadan doğal yazılan 'liste' ve 'ekle ...' komutlarını da anlamalı
+        eff_list = apply_command_effect("liste", self.config_data, self.state_products)
+        self.assertIn("Aktif Takip Listesi", eff_list.reply_html or "")
+
+        eff_add = apply_command_effect("ekle Casio AE-1200WHD", self.config_data, self.state_products)
+        self.assertTrue(eff_add.config_changed)
+        self.assertEqual(eff_add.added_or_updated_product_id, "casio-ae-1200whd")
 
 
 if __name__ == "__main__":

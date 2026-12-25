@@ -96,10 +96,11 @@ Repoya girmeden doğrudan telefonunuzdaki Telegram botunuza komut göndererek ye
 | `/ekle` *(indirimli)* | `/ekle Sony WH-1000XM5 \| fiyat:13500 \| indirim:15` | Hedef fiyat ve minimum `%15` indirim şartıyla ekler (doğrudan ürün linki de yapıştırabilirsiniz). |
 | `/kural` | `/kural MTP-E735AR-1AV \| fiyat:5500 \| taksit:6` | Mevcut bir ürünün fiyat/taksit/indirim kurallarını günceller (`sifirla` ile sadece stoka döner). |
 | `/sil` | `/sil MTP-E735D-1AV` *(veya `/sil 4`)* | Ürünü takipten çıkarır ve ana ekran tablosundan kaldırır. |
-| `/liste` | `/liste` | Aktif takip edilen tüm ürünleri, numaralarını ve son stok durumlarını listeler. |
-| `/yardim` | `/yardim` | Tüm komut örneklerini Telegram'da gösterir. |
+| `/liste` | `/liste` | Aktif takip edilen tüm ürünleri, numaralarını ve son stok durumlarını **anında** listeler. |
+| `/tara` | `/tara` | 30 dakikalık periyodu beklemeden 14 siteyi **hemen o saniye** tarar ve tabloyu günceller. |
+| `/yardim` | `/yardim` | Tüm komut örneklerini Telegram'da **anında** gösterir. |
 
-> ⏱️ Gönderdiğiniz komutlar Telegram kuyruğunda tutulur ve bir sonraki otomatik tarama döngüsünde (veya GitHub Actions'tan manuel tetiklendiğinde) işlenerek `config/products.json` ile bu ana ekrana otomatik commitlenir.
+> ⚡ **Anlık Yanıt (7/24 Long-Polling):** Bot GitHub Actions üzerinde kesintisiz *Long-Polling + Otomatik Devir* modunda çalışır. Telegram'dan komutu gönderdiğiniz saniyede (**< 1 sn**) yanıt verir, yeni eklenen ürünü hemen o anda tarar ve `config/products.json` ile bu ana ekranı otomatik günceller.
 
 ---
 
