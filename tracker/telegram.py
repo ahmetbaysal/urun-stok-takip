@@ -33,6 +33,23 @@ def format_single_clean_alert(offer: Offer, reason: str = "") -> str:
     return "\n".join(lines)
 
 
+def resolve_latest_chat_id(token: str) -> Optional[str]:
+    """TELEGRAM_CHAT_ID girilmemişse bota gelen son '/start' mesajından Chat ID'yi otomatik çeker."""
+    api_url = f"https://api.telegram.org/bot{token}/getUpdates"
+    try:
+        with urllib.request.urlopen(api_url, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        for upd in reversed(data.get("result") or []):
+            msg = upd.get("message") or upd.get("channel_post") or upd.get("my_chat_member") or {}
+            chat = msg.get("chat") or {}
+            cid = chat.get("id")
+            if cid is not None:
+                return str(cid)
+    except Exception:
+        return None
+    return None
+
+
 def send_telegram_message(
     text: str,
     bot_token: Optional[str] = None,
@@ -42,8 +59,19 @@ def send_telegram_message(
     token = (bot_token or os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
     target_chat = (chat_id or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
 
-    if not token or not target_chat:
-        return False, "TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlı değil (bildirim atlandı)."
+    if not token:
+        return False, "TELEGRAM_BOT_TOKEN tanımlı değil (bildirim atlandı)."
+
+    if not target_chat:
+        auto_cid = resolve_latest_chat_id(token)
+        if auto_cid:
+            print(f"AUTO_DISCOVERED_CHAT_ID={auto_cid}")
+            target_chat = auto_cid
+        else:
+            return (
+                False,
+                "TELEGRAM_CHAT_ID bulunamadı ve bota henüz mesaj atılmamış. Telegram'da yeni botunuzu açıp '/start' yazın.",
+            )
 
     api_url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = json.dumps(
@@ -105,3 +133,4 @@ def discover_chat_id(bot_token: Optional[str] = None) -> Tuple[bool, str]:
             title = chat.get("title") or chat.get("username") or chat.get("first_name") or "Sohbet"
             lines.append(f"  • Chat ID: {cid}  ({title})")
     return True, "\n".join(lines)
+
