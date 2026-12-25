@@ -84,6 +84,24 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 
 ---
 
+## 📱 Telegram Üzerinden Ürün Ekleme / Silme / Kural Yönetimi
+
+Repoya girmeden doğrudan telefonunuzdaki Telegram botunuza komut göndererek yeni ürün takibi başlatabilir, kural güncelleyebilir veya takibi bırakabilirsiniz *(yalnızca sizin `TELEGRAM_CHAT_ID` hesabınızdan gelen komutlar kabul edilir)*:
+
+| Komut | Örnek Kullanım | Açıklama |
+|---|---|---|
+| `/ekle` | `/ekle Casio MTP-1302D-2A2V` | Sadece stok takibiyle yeni ürün ekler ve ilk taramada kontrol eder. |
+| `/ekle` *(kurallı)* | `/ekle Casio A168WA \| fiyat:2200 \| taksit:3` | Hem hedef fiyat (`≤ 2.200 TL`) hem taksit (`≥ 3 taksit`) şartıyla ekler. |
+| `/ekle` *(indirimli)* | `/ekle Sony WH-1000XM5 \| fiyat:13500 \| indirim:15` | Hedef fiyat ve minimum `%15` indirim şartıyla ekler (doğrudan ürün linki de yapıştırabilirsiniz). |
+| `/kural` | `/kural MTP-E735AR-1AV \| fiyat:5500 \| taksit:6` | Mevcut bir ürünün fiyat/taksit/indirim kurallarını günceller (`sifirla` ile sadece stoka döner). |
+| `/sil` | `/sil MTP-E735D-1AV` *(veya `/sil 4`)* | Ürünü takipten çıkarır ve ana ekran tablosundan kaldırır. |
+| `/liste` | `/liste` | Aktif takip edilen tüm ürünleri, numaralarını ve son stok durumlarını listeler. |
+| `/yardim` | `/yardim` | Tüm komut örneklerini Telegram'da gösterir. |
+
+> ⏱️ Gönderdiğiniz komutlar Telegram kuyruğunda tutulur ve bir sonraki otomatik tarama döngüsünde (veya GitHub Actions'tan manuel tetiklendiğinde) işlenerek `config/products.json` ile bu ana ekrana otomatik commitlenir.
+
+---
+
 ## 📲 Telegram Bildirim Örneği (Tek Sade Mesaj)
 
 ```text

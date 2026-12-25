@@ -20,6 +20,7 @@ import sys
 from typing import Any, Dict, List
 from zoneinfo import ZoneInfo
 
+from tracker.commands import process_telegram_commands, register_bot_commands_menu
 from tracker.dashboard import (
     append_findings_to_csv,
     render_live_dashboard_markdown,
@@ -87,13 +88,19 @@ def run_scan(
     force_notify: bool = False,
 ) -> int:
     now_tr = datetime.now(IST_TZ).strftime("%Y-%m-%d %H:%M")
+    state = load_state(state_path)
+
+    # Önce Telegram'dan gelen /ekle, /sil, /kural, /liste komutlarını işle
+    if process_telegram_commands(config_path=config_path, state=state, dry_run=dry_run):
+        print("  📲 Telegram komutlarıyla config/products.json güncellendi.")
+
     products = load_products(config_path)
+    state_products: Dict[str, Any] = state.get("products") or {}
     if not products:
         print("Aktif takip edilen ürün bulunamadı (config/products.json).")
+        state["last_run_at"] = now_tr
+        save_state(state_path, state)
         return 0
-
-    state = load_state(state_path)
-    state_products: Dict[str, Any] = state.get("products") or {}
     site_registry = create_site_registry()
     offers_by_product: Dict[str, List[Offer]] = {}
 
@@ -193,11 +200,13 @@ def main() -> int:
         return 0 if ok else 1
 
     if args.test_telegram:
+        register_bot_commands_menu()
         now_tr = datetime.now(IST_TZ).strftime("%Y-%m-%d %H:%M")
         test_msg = (
             "✅ <b>Stok Takip Botu Aktif!</b>\n"
             f"🕒 Saat: {now_tr} (TR)\n"
-            "📦 Casio MTP-E735 serisi ve tanımlı ürünleriniz her 30 dakikada bir kontrol ediliyor."
+            "📦 Ürünleriniz her 30 dakikada bir kontrol ediliyor.\n"
+            "💡 Komutlar için <code>/yardim</code> veya <code>/liste</code> yazabilirsiniz."
         )
         ok, info = send_telegram_message(test_msg)
         print(info)
