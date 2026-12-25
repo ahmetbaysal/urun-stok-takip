@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-25 22:17",
+  "last_run_at": "2026-12-25 22:21",
   "products": {
     "casio-mtp-e735ar-1av": {
       "product_id": "casio-mtp-e735ar-1av",
@@ -103,7 +103,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-25 22:17",
+      "last_checked_at": "2026-12-25 22:21",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -118,7 +118,7 @@
       "price_samples": []
     }
   },
-  "last_telegram_update_id": 564986220,
+  "last_telegram_update_id": 564986221,
   "last_scan_epoch": 1798225446,
   "ai_verification_cache": {}
 }

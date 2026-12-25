@@ -134,7 +134,7 @@
       "notes": "Telegram üzerinden anlık eklendi.",
       "rules": {
         "notify_on_stock": true,
-        "max_price_tl": null,
+        "max_price_tl": 90000.0,
         "min_discount_pct": null,
         "reference_price_tl": null,
         "min_installments": null,
