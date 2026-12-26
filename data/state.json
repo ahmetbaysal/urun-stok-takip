@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-26 13:14",
+  "last_run_at": "2026-12-26 13:45",
   "products": {
     "casio-mtp-e735ar-1av": {
       "product_id": "casio-mtp-e735ar-1av",
@@ -9,7 +9,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-26 13:14",
+      "last_checked_at": "2026-12-26 13:45",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -31,7 +31,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-26 13:14",
+      "last_checked_at": "2026-12-26 13:45",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -53,7 +53,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-26 13:14",
+      "last_checked_at": "2026-12-26 13:45",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -75,8 +75,8 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 4,
-      "last_checked_at": "2026-12-26 13:14",
-      "last_seen_in_stock_at": "2026-12-26 13:14",
+      "last_checked_at": "2026-12-26 13:45",
+      "last_seen_in_stock_at": "2026-12-26 13:45",
       "last_seen_best_price_tl": 144399.0,
       "last_seen_best_store": "troy e-store",
       "last_seen_best_url": "https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029",
@@ -108,7 +108,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2026-12-26 13:14",
+      "last_checked_at": "2026-12-26 13:45",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -124,6 +124,6 @@
     }
   },
   "last_telegram_update_id": 564986223,
-  "last_scan_epoch": 1798280101,
+  "last_scan_epoch": 1798281923,
   "ai_verification_cache": {}
 }
