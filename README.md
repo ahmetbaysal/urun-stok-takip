@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-27 01:21` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-27 01:51` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -16,13 +16,14 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | `MTP-E735AR-1AV` | Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
 | `MTP-E735AR-7AV` | Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
 | `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
-| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (4 teklif) | **144.399,00 TL** | [troy e-store](https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029) | Peşin fiyatına 6 taksit | Son 30 Gün En Düşük Fiyat | 🛡️ Deterministik |
+| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (6 teklif) | **142.799,00 TL** | [gurgencler.com.tr](https://www.gurgencler.com.tr/14-inc-macbook-pro-m6-12-cekirdek-cpu-12-cekirdek-gpu-24-gb-ram-1-tb-ssd-mhwu4tu-a-uzay-siyahi-195951080918) | 12 taksite kadar (vade farklı/kart bazlı) | Son 30 Gün En Düşük Fiyat | 🛡️ Deterministik |
 | `Apple MacBook Air M5 24GB fiyat 90 bin altına gelirse` | Apple MacBook Air M5 24GB Fiyat 90 Bin Altına Gelirse | 🔴 Tükendi | — | — | — | Hedef ≤ 90.000,00 TL | — |
 
 ### 🧾 Hangi Ürün, Ne Zaman, Nerede, Kaç TL'ye Bulundu? (Güncel Kayıtlar)
 
 | Bulunma Tarihi (TR) | Model | Ürün | Nerede (Mağaza/Satıcı) | Fiyat | Taksit | Stok | Link |
 |---|---|---|---|---|---|---|---|
+| `2026-12-27 01:51` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **gurgencler.com.tr** | **142.799,00 TL** | 12 taksite kadar (vade farklı/kart bazlı) | Stokta | [Ürüne Git](https://www.gurgencler.com.tr/14-inc-macbook-pro-m6-12-cekirdek-cpu-12-cekirdek-gpu-24-gb-ram-1-tb-ssd-mhwu4tu-a-uzay-siyahi-195951080918) |
 | `2026-12-25 22:04` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **Aynetteknoloji.com** | **151.999,00 TL** | 12 taksite kadar (vade farklı/kart bazlı) | Stokta | [Ürüne Git](https://www.aynetteknoloji.com/macbook-pro-14-12-core-cpu-12-core-gpu-apple-m6-24gb-1tb-ssd-uzay-siyahi-mhwu4tua) |
 | `2026-12-25 22:04` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **Trendyol/Pozitif Teknoloji Apple Y** | **151.999,00 TL** | Peşin fiyatına 6 taksit | Stokta | [Ürüne Git](https://www.trendyol.com/apple/14-inch-macbook-pro-apple-m6-chip-with-12-core-cpu-and-12-core-gpu-24gb-1tb-ssd-space-black-p-1224776827?merchantId=4659) |
 | `2026-12-25 22:04` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **troy e-store** | **144.399,00 TL** | Peşin fiyatına 6 taksit | Stokta | [Ürüne Git](https://www.troyestore.com/macbook-pro-14-inc-m6-cip-12-cekirdekli-cpu-12-cekirdekli-gpu-24gb-bellek-1tb-ssd-uzay-siyahi_221029) |
@@ -42,7 +43,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 |---|---|---|---|---|---|
 | **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **ShopCasio (Casio Resmi Online Mağaza)** | Resmi Mağaza | `shopcasio.ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
-| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **8 teklif** |
+| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **12 teklif** |
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
 | **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **2 teklif** |
 | **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
@@ -55,7 +56,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | **Marka Saatçilik** | Yetkili Saat Bayisi | `markasaatcilik.com` | Doğrudan Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Beymen** | Lüks & Resmi Perakende | `beymen.com` | Doğrudan Arama Kontrolü | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Troy (Apple Premium Partner)** | Apple Yetkili Satıcı | `troyestore.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | **4 teklif** |
-| **Gürgençler (Apple Premium Partner)** | Apple Yetkili Satıcı | `gurgencler.com.tr` | Doğrudan Katalog Araması + JSON-LD | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
+| **Gürgençler (Apple Premium Partner)** | Apple Yetkili Satıcı | `gurgencler.com.tr` | Doğrudan Katalog Araması + JSON-LD | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **4 teklif** |
 <!-- LIVE_DASHBOARD_END -->
 
 ---
