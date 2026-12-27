@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-28 00:36` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-28 01:06` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -41,7 +41,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 
 | Site / Mağaza | Kategori | Alan Adı | Tarama Yöntemi | Son Tarama Durumu | Stok Eşleşmesi |
 |---|---|---|---|---|---|
-| **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ⚠️ Erişim Hatası (The read operation timed out) | 0 |
+| **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **ShopCasio (Casio Resmi Online Mağaza)** | Resmi Mağaza | `shopcasio.ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **8 teklif** |
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
