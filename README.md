@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2027-01-01 00:33` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2027-01-01 01:04` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -16,7 +16,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | `MTP-E735AR-1AV` | Casio MTP-E735AR-1AV (Arabic Dial - Siyah Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
 | `MTP-E735AR-7AV` | Casio MTP-E735AR-7AV (Arabic Dial - Beyaz/Gümüş Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
 | `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
-| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (3 teklif) | **151.999,00 TL** | [Trendyol/Pozitif Teknoloji Apple Y](https://www.trendyol.com/apple/14-inch-macbook-pro-apple-m6-chip-with-12-core-cpu-and-12-core-gpu-24gb-1tb-ssd-space-black-p-1224776827?merchantId=4659) | 12 taksite kadar (vade farklı/kart bazlı) | Son 30 Gün En Düşük Fiyat | 🛡️ Deterministik |
+| `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🔴 Tükendi | — | — | — | Son 30 Gün En Düşük Fiyat | — |
 | `Apple MacBook Air M5 24GB fiyat 90 bin altına gelirse` | Apple MacBook Air M5 24GB Fiyat 90 Bin Altına Gelirse | 🔴 Tükendi | — | — | — | Hedef ≤ 90.000,00 TL | — |
 
 ### 🧾 Hangi Ürün, Ne Zaman, Nerede, Kaç TL'ye Bulundu? (Güncel Kayıtlar)
@@ -49,10 +49,10 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 |---|---|---|---|---|---|
 | **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **ShopCasio (Casio Resmi Online Mağaza)** | Resmi Mağaza | `shopcasio.ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
-| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **3 teklif** |
+| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ⚠️ HTTP 500 | 0 |
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
-| **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
-| **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
+| **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
+| **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 | **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 | **Pazarama** | E-Ticaret Pazaryeri | `pazarama.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ⚠️ HTTP 403 | 0 |
