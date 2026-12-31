@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-31 12:57` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2026-12-31 13:27` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -23,6 +23,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 
 | Bulunma Tarihi (TR) | Model | Ürün | Nerede (Mağaza/Satıcı) | Fiyat | Taksit | Stok | Link |
 |---|---|---|---|---|---|---|---|
+| `2026-12-31 13:27` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **Hepsiburada/Pozitif Teknoloji** | **163.199,04 TL** | Peşin fiyatına 6 taksit | Stokta 10 adet | [Ürüne Git](https://www.hepsiburada.com/apple-macbook-pro-14-inc-m6-12cpu-12gpu-24gb-1tb-uzay-siyahi-mhwu4tu-a-p-HBCV0000QKP212?magaza=Pozitif%20Teknoloji) |
 | `2026-12-31 07:24` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **n11/erateknoloji** | **152.799,04 TL** | Peşin fiyatına 6 taksit | Stokta 1 adet | [Ürüne Git](https://www.n11.com/urun/apple-macbook-pro-mhwu4tua-m6-24-gb-1-tb-ssd-14-macos-dizustu-bilgisayar-151418692?magaza=erateknoloji) |
 | `2026-12-29 23:04` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **Pttavm/Bizegel** | **235.471,91 TL** | Peşin fiyatına 2 taksit | Stokta 1 adet | [Ürüne Git](https://www.pttavm.com/macbook-pro-m6-24-gb-1-tb-ssd-14-2-mhwu4tu-a-uzay-siyahi-p-PT0I19AYB5X9JL?variantSku=PT0I19AYB5X9JK&merchantId=368483) |
 | `2026-12-29 14:28` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **Hepsiburada/Pozitif Teknoloji** | **167.615,04 TL** | Peşin fiyatına 6 taksit | Stokta 10 adet | [Ürüne Git](https://www.hepsiburada.com/apple-macbook-pro-14-inc-m6-12cpu-12gpu-24gb-1tb-uzay-siyahi-mhwu4tu-a-p-HBCV0000QKP212?magaza=Pozitif%20Teknoloji) |
@@ -50,7 +51,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
 | **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
 | **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
-| **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ⚠️ HTTP 503 | 0 |
 | **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
 | **Pazarama** | E-Ticaret Pazaryeri | `pazarama.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ⚠️ HTTP 403 | 0 |
 | **İdefix** | E-Ticaret Pazaryeri | `idefix.com` | Doğrudan Ürün JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
