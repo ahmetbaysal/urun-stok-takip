@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2027-01-01 03:35",
+  "last_run_at": "2027-01-01 04:05",
   "products": {
     "casio-mtp-e735ar-1av": {
       "product_id": "casio-mtp-e735ar-1av",
@@ -9,7 +9,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 03:35",
+      "last_checked_at": "2027-01-01 04:05",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -31,7 +31,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 03:35",
+      "last_checked_at": "2027-01-01 04:05",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -53,7 +53,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 03:35",
+      "last_checked_at": "2027-01-01 04:05",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -75,8 +75,8 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 3,
-      "last_checked_at": "2027-01-01 03:35",
-      "last_seen_in_stock_at": "2027-01-01 03:35",
+      "last_checked_at": "2027-01-01 04:05",
+      "last_seen_in_stock_at": "2027-01-01 04:05",
       "last_seen_best_price_tl": 151999.0,
       "last_seen_best_store": "Trendyol/Pozitif Teknoloji Apple Y",
       "last_seen_best_url": "https://www.trendyol.com/apple/14-inch-macbook-pro-apple-m6-chip-with-12-core-cpu-and-12-core-gpu-24gb-1tb-ssd-space-black-p-1224776827?merchantId=4659",
@@ -138,7 +138,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 03:35",
+      "last_checked_at": "2027-01-01 04:05",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -154,6 +154,6 @@
     }
   },
   "last_telegram_update_id": 564986223,
-  "last_scan_epoch": 1798763747,
+  "last_scan_epoch": 1798765560,
   "ai_verification_cache": {}
 }
