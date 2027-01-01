@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2027-01-01 09:08",
+  "last_run_at": "2027-01-01 09:10",
   "products": {
     "casio-mtp-e735ar-1av": {
       "product_id": "casio-mtp-e735ar-1av",
@@ -151,9 +151,37 @@
       "last_notified_price_tl": null,
       "last_notified_store": null,
       "price_samples": []
+    },
+    "huawei-watch-gt-7-pro": {
+      "product_id": "huawei-watch-gt-7-pro",
+      "model_code": "Huawei Watch gt 7 Pro",
+      "name": "Huawei Watch Gt 7 Pro",
+      "in_stock": true,
+      "was_qualifying": true,
+      "official_in_stock": false,
+      "offer_count": 7,
+      "last_checked_at": "2027-01-01 09:10",
+      "last_seen_in_stock_at": "2027-01-01 09:10",
+      "last_seen_best_price_tl": 329.0,
+      "last_seen_best_store": "Pazarama/CaseOnn",
+      "last_seen_best_url": "https://www.pazarama.com/caseonn-huawei-watch-gt-7-pro-kordon-metal-hasir-gold-87015055-p-87015055?magaza=caseonn",
+      "historical_nday_low_tl": 329.0,
+      "historical_nday_low_date": "2027-01-01",
+      "lowest_price_tl": 329.0,
+      "highest_price_tl": 329.0,
+      "last_notified_at": "2027-01-01 09:10",
+      "last_notified_price_tl": 329.0,
+      "last_notified_store": "Pazarama/CaseOnn",
+      "price_samples": [
+        {
+          "date": "2027-01-01",
+          "epoch": 1798783846,
+          "price": 329.0
+        }
+      ]
     }
   },
-  "last_telegram_update_id": 564986223,
+  "last_telegram_update_id": 564986226,
   "last_scan_epoch": 1798783705,
   "ai_verification_cache": {}
 }

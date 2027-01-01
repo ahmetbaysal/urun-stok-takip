@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2027-01-01 09:08` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2027-01-01 09:10` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -18,11 +18,15 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | `MTP-E735AR-2A1V` | Casio MTP-E735AR-2A1V (Arabic Dial - Buz Mavisi Kadran) | 🔴 Tükendi | — | — | — | Stok Takibi | — |
 | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | 🟢 **STOKTA** (3 teklif) | **151.999,00 TL** | [Trendyol/Pozitif Teknoloji Apple Y](https://www.trendyol.com/apple/14-inch-macbook-pro-apple-m6-chip-with-12-core-cpu-and-12-core-gpu-24gb-1tb-ssd-space-black-p-1224776827?merchantId=4659) | 12 taksite kadar (vade farklı/kart bazlı) | Son 30 Gün En Düşük Fiyat | 🛡️ Deterministik |
 | `Apple MacBook Air M5 24GB fiyat 90 bin altına gelirse` | Apple MacBook Air M5 24GB Fiyat 90 Bin Altına Gelirse | 🔴 Tükendi | — | — | — | Hedef ≤ 90.000,00 TL | — |
+| `Huawei Watch gt 7 Pro` | Huawei Watch Gt 7 Pro | 🟢 **STOKTA** (7 teklif) | **329,00 TL** | [Pazarama/CaseOnn](https://www.pazarama.com/caseonn-huawei-watch-gt-7-pro-kordon-metal-hasir-gold-87015055-p-87015055?magaza=caseonn) | 12 taksite kadar (vade farklı/kart bazlı) | Stok Takibi | 🛡️ Deterministik |
 
 ### 🧾 Hangi Ürün, Ne Zaman, Nerede, Kaç TL'ye Bulundu? (Güncel Kayıtlar)
 
 | Bulunma Tarihi (TR) | Model | Ürün | Nerede (Mağaza/Satıcı) | Fiyat | Taksit | Stok | Link |
 |---|---|---|---|---|---|---|---|
+| `2027-01-01 09:10` | `Huawei Watch gt 7 Pro` | Huawei Watch Gt 7 Pro | **n11/caseonn** | **379,90 TL** | 12 taksite kadar (vade farklı/kart bazlı) | Stokta 50+ adet | [Ürüne Git](https://www.n11.com/urun/caseonn-huawei-watch-gt-7-pro-46mm-kordon-elite-flex-luks-no-gap-spor-silikon-kayis-siyah-146591050?magaza=caseonn&secenekler=siyah) |
+| `2027-01-01 09:10` | `Huawei Watch gt 7 Pro` | Huawei Watch Gt 7 Pro | **Hepsiburada/CaseOnn** | **350,00 TL** | 12 taksite kadar (vade farklı/kart bazlı) | Stokta 10 adet | [Ürüne Git](https://www.hepsiburada.com/caseonn-huawei-watch-gt-7-pro-kordon-manyetik-metal-hasir-kayis-gold-p-HBCV0000HYUABV?magaza=CaseOnn) |
+| `2027-01-01 09:10` | `Huawei Watch gt 7 Pro` | Huawei Watch Gt 7 Pro | **Pazarama/CaseOnn** | **329,00 TL** | 12 taksite kadar (vade farklı/kart bazlı) | Stokta 50+ adet | [Ürüne Git](https://www.pazarama.com/caseonn-huawei-watch-gt-7-pro-kordon-metal-hasir-gold-87015055-p-87015055?magaza=caseonn) |
 | `2027-01-01 00:03` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **Hepsiburada/VEYCELL** | **165.999,00 TL** | Peşin fiyatına 6 taksit | Stokta 10 adet | [Ürüne Git](https://www.hepsiburada.com/apple-macbook-pro-m6-24gb-1tb-ssd-macos-14-tasinabilir-bilgisayar-gumus-mhwx4tu-a-p-HBCV0000OK62AY?magaza=VEYCELL) |
 | `2026-12-31 14:27` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **n11/erateknoloji** | **157.574,04 TL** | Peşin fiyatına 6 taksit | Stokta 1 adet | [Ürüne Git](https://www.n11.com/urun/apple-macbook-pro-mhwu4tua-m6-24-gb-1-tb-ssd-14-macos-dizustu-bilgisayar-151418692?magaza=erateknoloji) |
 | `2026-12-31 13:27` | `Apple MacBook Pro M6 24GB 1TB` | Apple MacBook Pro M6 24GB RAM 1TB SSD | **Hepsiburada/Pozitif Teknoloji** | **163.199,04 TL** | Peşin fiyatına 6 taksit | Stokta 10 adet | [Ürüne Git](https://www.hepsiburada.com/apple-macbook-pro-14-inc-m6-12cpu-12gpu-24gb-1tb-uzay-siyahi-mhwu4tu-a-p-HBCV0000QKP212?magaza=Pozitif%20Teknoloji) |
@@ -49,13 +53,13 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 |---|---|---|---|---|---|
 | **Ersa Saat (Casio Türkiye Resmi Distribütörü)** | Resmi Distribütör | `ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **ShopCasio (Casio Resmi Online Mağaza)** | Resmi Mağaza | `shopcasio.ersasaat.com.tr` | Doğrudan Ürün & Arama + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
-| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **3 teklif** |
+| **Akakçe** | Fiyat Karşılaştırma | `akakce.com` | Doğrudan Arama + AggregateOffer + Taksit Tablosu | ✅ Aktif (Çoklu Sorgu & Varyant Taraması) | **10 teklif** |
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
 | **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
-| **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
+| **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **4 teklif** |
 | **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
-| **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
-| **Pazarama** | E-Ticaret Pazaryeri | `pazarama.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ⚠️ HTTP 403 | 0 |
+| **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
+| **Pazarama** | E-Ticaret Pazaryeri | `pazarama.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ✅ Aktif (Akakçe Resmi Beslemesi) | **3 teklif** |
 | **İdefix** | E-Ticaret Pazaryeri | `idefix.com` | Doğrudan Ürün JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Saat & Saat** | Yetkili Saat Mağazası | `saatvesaat.com.tr` | Doğrudan Katalog Araması + JSON-LD | ✅ Aktif (Doğrudan Tarandı) | 0 |
 | **Gündüz Saat** | Yetkili Saat Bayisi | `gunduzsaat.com.tr` | Doğrudan Mağaza Taraması | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |

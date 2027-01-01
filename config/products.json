@@ -142,6 +142,30 @@
         "official_sellers_only": false,
         "anti_fake_min_price_tl": null
       }
+    },
+    {
+      "id": "huawei-watch-gt-7-pro",
+      "brand": "Huawei",
+      "model_code": "Huawei Watch gt 7 Pro",
+      "name": "Huawei Watch Gt 7 Pro",
+      "enabled": true,
+      "aliases": [],
+      "search_queries": [
+        "Huawei Watch gt 7 Pro"
+      ],
+      "exclude_terms": [],
+      "direct_urls": {},
+      "notes": "Telegram üzerinden anlık eklendi.",
+      "rules": {
+        "notify_on_stock": true,
+        "max_price_tl": null,
+        "min_discount_pct": null,
+        "reference_price_tl": null,
+        "min_installments": null,
+        "lowest_ndays": null,
+        "official_sellers_only": false,
+        "anti_fake_min_price_tl": null
+      }
     }
   ]
 }
