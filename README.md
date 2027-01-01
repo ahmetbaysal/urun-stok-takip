@@ -7,7 +7,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 ---
 
 <!-- LIVE_DASHBOARD_START -->
-> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2027-01-01 23:49` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
+> 🕒 **Son Otomatik Tarama (Türkiye Saati):** `2027-01-02 00:19` | 🧠 **Çift Modelli AI Doğrulama:** `GPT-4o-mini` (Planlayıcı) + `Llama-3.3-70B` (Bağımsız Hakem)
 
 ### 📦 Takip Edilen Ürünler — Anlık Stok & Fiyat Durumu
 
@@ -57,7 +57,7 @@ Koşul sağlandığında (stoğa girdiğinde veya opsiyonel hedef fiyat / indiri
 | **Cimri** | Fiyat Karşılaştırma | `cimri.com` | Doğrudan HTTP / JSON-LD Kontrolü | 🛡️ Cloudflare/WAF Korumalı (Doğrudan Bot Erişimi Kapalı) | 0 |
 | **Trendyol** | E-Ticaret Pazaryeri | `trendyol.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | 0 |
 | **Hepsiburada** | E-Ticaret Pazaryeri | `hepsiburada.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **4 teklif** |
-| **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
+| **Amazon.com.tr** | E-Ticaret Pazaryeri | `amazon.com.tr` | Doğrudan Arama & ASIN Kontrolü + Akakçe Beslemesi | ⚠️ HTTP 503 | 0 |
 | **N11** | E-Ticaret Pazaryeri | `n11.com` | Doğrudan HTTP + Akakçe Resmi Mağaza Beslemesi | ✅ Akakçe Beslemesiyle Kontrol Edildi (Doğrudan WAF) | **1 teklif** |
 | **Pazarama** | E-Ticaret Pazaryeri | `pazarama.com` | Doğrudan Arama + JSON-LD + Akakçe Beslemesi | ✅ Aktif (Akakçe Resmi Beslemesi) | **3 teklif** |
 | **İdefix** | E-Ticaret Pazaryeri | `idefix.com` | Doğrudan Ürün JSON-LD + Akakçe Beslemesi | ✅ Aktif (Doğrudan Tarandı) | 0 |
