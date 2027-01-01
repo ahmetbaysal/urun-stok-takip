@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2027-01-01 22:48",
+  "last_run_at": "2027-01-01 23:18",
   "products": {
     "casio-mtp-e735ar-1av": {
       "product_id": "casio-mtp-e735ar-1av",
@@ -9,7 +9,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 22:48",
+      "last_checked_at": "2027-01-01 23:18",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -31,7 +31,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 22:48",
+      "last_checked_at": "2027-01-01 23:18",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -53,7 +53,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 22:48",
+      "last_checked_at": "2027-01-01 23:18",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -75,8 +75,8 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 2,
-      "last_checked_at": "2027-01-01 22:48",
-      "last_seen_in_stock_at": "2027-01-01 22:48",
+      "last_checked_at": "2027-01-01 23:18",
+      "last_seen_in_stock_at": "2027-01-01 23:18",
       "last_seen_best_price_tl": 151999.0,
       "last_seen_best_store": "Aynetteknoloji.com",
       "last_seen_best_url": "https://www.aynetteknoloji.com/macbook-pro-14-12-core-cpu-12-core-gpu-apple-m6-24gb-1tb-ssd-uzay-siyahi-mhwu4tua",
@@ -138,7 +138,7 @@
       "was_qualifying": false,
       "official_in_stock": false,
       "offer_count": 0,
-      "last_checked_at": "2027-01-01 22:48",
+      "last_checked_at": "2027-01-01 23:18",
       "last_seen_in_stock_at": null,
       "last_seen_best_price_tl": null,
       "last_seen_best_store": null,
@@ -160,8 +160,8 @@
       "was_qualifying": true,
       "official_in_stock": false,
       "offer_count": 7,
-      "last_checked_at": "2027-01-01 22:48",
-      "last_seen_in_stock_at": "2027-01-01 22:48",
+      "last_checked_at": "2027-01-01 23:18",
+      "last_seen_in_stock_at": "2027-01-01 23:18",
       "last_seen_best_price_tl": 329.0,
       "last_seen_best_store": "Pazarama/CaseOnn",
       "last_seen_best_url": "https://www.pazarama.com/caseonn-huawei-watch-gt-7-pro-kordon-metal-hasir-gold-87015055-p-87015055?magaza=caseonn",
@@ -182,6 +182,6 @@
     }
   },
   "last_telegram_update_id": 564986226,
-  "last_scan_epoch": 1798832921,
+  "last_scan_epoch": 1798834739,
   "ai_verification_cache": {}
 }
